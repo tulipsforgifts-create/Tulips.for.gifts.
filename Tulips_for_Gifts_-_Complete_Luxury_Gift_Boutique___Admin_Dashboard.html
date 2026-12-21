@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tulips for Gifts | Luxury Gift Boutique</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: EN luxury serif/sans + AR Aref Ruqaa & Cairo/Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blush-bg: #FDF2F4;
+      --blush-soft: #FCEBF0;
+      --blush-border: #EABCC9;
+      --accent: #D96C8A;
+      --ink: #1A1A1A;
+      --border-soft: #F1DFE4;
+    }
+
+    /* English (LTR / Default) */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-display {
+      font-family: 'Xb Niloofar', 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Arabic (RTL) */
+    html[dir="rtl"] body,
+    html[lang="ar"] body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+    html[dir="rtl"] .font-display,
+    html[lang="ar"] .font-display {
+      font-family: 'Aref Ruqaa', 'Cairo', serif;
+      line-height: 1.5;
+    }
+
+    .luxury-input {
+      width: 100%;
+      background-color: #FFFFFF;
+      border: 1px solid #E5CFD6;
+      border-radius: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .luxury-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(217, 108, 138, 0.2);
+    }
+
+    .dropzone-locked {
+      background-color: #F3F4F6 !important;
+      border-color: #D1D5DB !important;
+      color: #6B7280 !important;
+      cursor: not-allowed !important;
+      pointer-events: none !important;
+      opacity: 0.75;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-[#1A1A1A] overflow-x-hidden">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-[#FDF2F4] border-b border-[#F1DFE4] py-2 px-4 text-center text-xs font-semibold tracking-wide">
+    <span data-i18n="shippingAllOver">Shipping all over Egypt</span>
+    <span class="mx-2 opacity-40">&bull;</span>
+    <span data-i18n="announcementDeposit">InstaPay &amp; Vodafone Cash Deposits Accepted</span>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#F1DFE4]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-[#F1DFE4] hover:bg-[#FDF2F4]" aria-label="Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <button type="button" onclick="showPage('home')" class="flex items-center gap-2.5 text-start">
+          <span class="w-9 h-9 rounded-full bg-[#FCEBF0] border border-[#EABCC9] flex items-center justify-center text-[#D96C8A] font-display text-lg font-bold">T</span>
+          <span id="header-brand" class="font-display text-lg sm:text-2xl font-bold tracking-tight">Tulips for Gifts</span>
+        </button>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-bold">
+        <button type="button" onclick="showPage('home')" data-i18n="navHome" class="hover:text-[#D96C8A] transition">Home</button>
+        <button type="button" onclick="showPage('shop'); filterCategory('All')" data-i18n="navShop" class="hover:text-[#D96C8A] transition">Shop</button>
+        <button type="button" onclick="showPage('shop'); filterCategory('Personalized Gifts')" data-i18n="navPersonalized" class="hover:text-[#D96C8A] transition">Personalized</button>
+        <button type="button" onclick="showPage('contact')" data-i18n="navContact" class="hover:text-[#D96C8A] transition">Contact</button>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button type="button" id="lang-toggle-btn" onclick="toggleLanguage()"
+          class="px-3.5 py-2 rounded-full bg-[#FDF2F4] border border-[#EABCC9] hover:bg-[#FCEBF0] transition text-xs sm:text-sm font-bold">
+          العربية
+        </button>
+        <button type="button" onclick="openAccountModal()"
+          class="px-3.5 py-2 rounded-full bg-white border border-[#F1DFE4] hover:border-[#EABCC9] hover:bg-[#FDF2F4] transition text-xs sm:text-sm font-bold">
+          <span id="header-account-label">My Account</span>
+        </button>
+        <button type="button" onclick="showPage('admin')" data-i18n="navAdmin"
+          class="hidden sm:inline-flex px-3.5 py-2 rounded-full bg-white border border-[#F1DFE4] hover:border-[#D96C8A] hover:text-[#D96C8A] transition text-xs sm:text-sm font-bold">
+          Admin
+        </button>
+        <button type="button" onclick="openCartDrawer()"
+          class="relative flex items-center gap-2 px-4 py-2 rounded-full bg-[#FCEBF0] border border-[#EABCC9] hover:bg-[#F5DCE4] transition text-xs sm:text-sm font-bold">
+          <span data-i18n="navBag">Cart</span>
+          <span id="cart-badge" class="px-2 py-0.5 rounded-full bg-white border border-[#EABCC9] text-[#D96C8A] text-xs">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#F1DFE4] bg-[#FDF2F4] px-4 py-3 space-y-2 text-sm font-bold">
+      <button type="button" onclick="showPage('home'); toggleMobileMenu();" data-i18n="navHome" class="block w-full text-start py-2">Home</button>
+      <button type="button" onclick="showPage('shop'); filterCategory('All'); toggleMobileMenu();" data-i18n="navShopAll" class="block w-full text-start py-2">Shop All Gifts</button>
+      <button type="button" onclick="showPage('shop'); filterCategory('Personalized Gifts'); toggleMobileMenu();" data-i18n="navPersonalizedGifts" class="block w-full text-start py-2">Personalized Gifts</button>
+      <button type="button" onclick="showPage('contact'); toggleMobileMenu();" data-i18n="navContactUs" class="block w-full text-start py-2">Contact Us</button>
+      <button type="button" onclick="showPage('admin'); toggleMobileMenu();" data-i18n="navAdmin" class="block w-full text-start py-2 text-[#D96C8A]">Admin Dashboard</button>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- ==================== HOME PAGE ==================== -->
+    <section id="page-home">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden border-b border-[#F1DFE4] bg-[#FDF2F4]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-5 text-center lg:text-start">
+            <p data-i18n="shippingAllOver" class="inline-block px-4 py-1.5 rounded-full bg-white border border-[#EABCC9] text-xs uppercase tracking-[0.22em] text-[#D96C8A] font-bold">Shipping all over Egypt</p>
+            <h1 id="hero-title" class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-[#1A1A1A]">Tulips for Gifts</h1>
+            <p id="hero-subtitle" class="text-sm sm:text-base lg:text-lg leading-relaxed opacity-85 max-w-xl mx-auto lg:mx-0">
+              Timeless blush-pink bouquets, curated luxury gift boxes, and custom keepsakes crafted to turn every moment into an heirloom.
+            </p>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+              <button type="button" onclick="showPage('shop'); filterCategory('All')" data-i18n="shopNow"
+                class="px-7 py-3.5 rounded-full bg-[#D96C8A] text-white hover:bg-[#C65B79] transition text-sm sm:text-base font-bold shadow-sm">
+                Shop Now
+              </button>
+              <button type="button" onclick="showPage('shop'); filterCategory('Personalized Gifts')" data-i18n="navPersonalizedGifts"
+                class="px-7 py-3.5 rounded-full bg-white border border-[#EABCC9] hover:bg-[#FCEBF0] transition text-sm sm:text-base font-bold">
+                Personalized Gifts
+              </button>
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <div class="rounded-3xl overflow-hidden border border-[#EABCC9] bg-white shadow-md aspect-[4/3]">
+              <img id="hero-banner-img"
+                src="https://images.unsplash.com/photo-1561181286-d3fee7d55ef6?auto=format&fit=crop&w=1200&q=80"
+                alt="Tulips for Gifts Hero Banner"
+                class="w-full h-full object-cover"
+                onerror="handleImgFallback(this, 'Tulips for Gifts')" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Categories -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p data-i18n="curatedEdit" class="text-xs uppercase tracking-[0.25em] text-[#D96C8A] font-bold mb-2">Curated Edit</p>
+          <h2 data-i18n="featuredCollections" class="font-display text-3xl sm:text-4xl font-bold">Featured Collections</h2>
+        </div>
+        <div id="featured-categories-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- Best Sellers -->
+      <div class="bg-[#FDF2F4] border-y border-[#F1DFE4] py-14 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+            <div>
+              <p data-i18n="mostLoved" class="text-xs uppercase tracking-[0.25em] text-[#D96C8A] font-bold mb-1">Most Loved</p>
+              <h2 data-i18n="bestSellers" class="font-display text-3xl sm:text-4xl font-bold">Best Sellers</h2>
+            </div>
+            <button type="button" onclick="showPage('shop'); filterCategory('All')" data-i18n="viewAllGifts"
+              class="px-5 py-2.5 rounded-full bg-white border border-[#EABCC9] hover:bg-[#FCEBF0] transition text-sm font-bold self-start sm:self-auto">
+              View All Gifts
+            </button>
+          </div>
+          <div id="bestsellers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+      </div>
+
+      <!-- Personalized Gifts Spotlight -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div class="rounded-3xl bg-[#FDF2F4] border border-[#EABCC9] p-6 sm:p-10 mb-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 text-center md:text-start max-w-2xl">
+            <p data-i18n="madeForMemories" class="text-xs uppercase tracking-[0.25em] text-[#D96C8A] font-bold">Made For Your Memories</p>
+            <h2 data-i18n="navPersonalizedGifts" class="font-display text-3xl sm:text-4xl font-bold">Personalized Gifts</h2>
+            <p data-i18n="personalizedDesc" class="text-sm sm:text-base opacity-85">
+              Design your <strong>Memories Book</strong> with a dedicated <strong>Cover Page Photo (1)</strong> plus <strong>19 Inside Photos</strong>, or customize our signature <strong>Medal Album</strong> with up to <strong>16 photos</strong>.
+            </p>
+          </div>
+          <button type="button" onclick="openProductModal('p-memories-book')" data-i18n="customizeMemoriesBook"
+            class="px-7 py-3.5 rounded-full bg-[#D96C8A] text-white hover:bg-[#C65B79] transition text-sm font-bold whitespace-nowrap shadow-sm">
+            Customize Memories Book
+          </button>
+        </div>
+        <div id="personalized-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SHOP PAGE ==================== -->
+    <section id="page-shop" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <p data-i18n="boutiqueCatalog" class="text-xs uppercase tracking-[0.25em] text-[#D96C8A] font-bold mb-2">Boutique Catalog</p>
+        <h1 data-i18n="navShopAll" class="font-display text-3xl sm:text-5xl font-bold">Shop All Gifts</h1>
+      </div>
+
+      <div class="bg-[#FDF2F4] border border-[#F1DFE4] rounded-2xl p-4 sm:p-5 mb-8 space-y-4">
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <input id="shop-search" type="text" oninput="renderShopProducts()" data-i18n-placeholder="searchPlaceholder" placeholder="Search gifts, Memories Book, Medal Album..." class="luxury-input sm:max-w-md" />
+          <span id="shop-count" class="text-xs sm:text-sm font-bold opacity-75"></span>
+        </div>
+        <div id="category-pills" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="shop-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- ==================== CHECKOUT PAGE ==================== -->
+    <section id="page-checkout" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="mb-8">
+        <button type="button" onclick="showPage('shop')" data-i18n="continueShopping" class="text-sm font-bold text-[#D96C8A] underline mb-2 inline-block">&larr; Continue Shopping</button>
+        <h1 data-i18n="checkoutTitle" class="font-display text-3xl sm:text-4xl font-bold">Checkout &amp; Deposit Confirmation</h1>
+      </div>
+
+      <div id="checkout-confirmation" class="hidden bg-[#FDF2F4] border border-[#EABCC9] rounded-3xl p-6 sm:p-10 text-center space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-full bg-white border border-[#EABCC9] text-[#D96C8A] flex items-center justify-center text-2xl font-bold">&#10003;</div>
+        <h2 data-i18n="pendingVerification" class="font-display text-2xl sm:text-3xl font-bold">Pending Deposit Verification</h2>
+        <p class="text-sm sm:text-base max-w-xl mx-auto opacity-85">
+          <span data-i18n="orderReceivedPrefix">Your order</span>
+          <span id="conf-order-id" class="font-bold text-[#D96C8A] underline"></span>
+          <span data-i18n="orderReceivedSuffix">has been received. Our team will verify your payment receipt manually and update your order status.</span>
+        </p>
+        <div id="conf-summary" class="max-w-lg mx-auto bg-white border border-[#F1DFE4] rounded-2xl p-4 text-start text-sm space-y-1"></div>
+        <button type="button" onclick="showPage('home')" data-i18n="backToHome" class="px-7 py-3 rounded-full bg-[#D96C8A] text-white font-bold text-sm">
+          Back to Home
+        </button>
+      </div>
+
+      <form id="checkout-form" onsubmit="submitOrder(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white border border-[#F1DFE4] rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 data-i18n="coStep1" class="text-xl font-bold">1. Customer &amp; Delivery Information</h2>
+              <button type="button" onclick="openAccountModal()" data-i18n="signInAutofill" class="text-xs font-bold text-[#D96C8A] underline">Sign in to auto-fill</button>
+            </div>
+            <p class="text-xs font-bold opacity-70" data-i18n="shippingAllOver">Shipping all over Egypt</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label data-i18n="fullName" class="block text-xs font-bold mb-1">Full Name *</label>
+                <input id="co-name" type="text" required class="luxury-input" placeholder="e.g., Salma Hassan" />
+              </div>
+              <div>
+                <label data-i18n="phoneEgypt" class="block text-xs font-bold mb-1">Phone Number (Egypt) *</label>
+                <input id="co-phone" type="tel" required class="luxury-input" placeholder="010xxxxxxxx" />
+              </div>
+            </div>
+
+            <div class="space-y-3 bg-[#FDF2F4]/70 border border-[#F1DFE4] rounded-2xl p-4">
+              <p data-i18n="deliveryAddress" class="text-xs font-bold">Delivery Address *</p>
+              <div>
+                <label for="co-governorate" data-i18n="governorateLabel" class="block text-xs font-bold mb-1">Governorate (المحافظة) *</label>
+                <select id="co-governorate" required onchange="onGovernorateChange()" class="luxury-input">
+                  <option value="">Select Governorate...</option>
+                </select>
+                <p id="co-gov-shipping-badge" class="text-xs font-bold mt-1.5 text-[#D96C8A]"></p>
+              </div>
+              <div>
+                <label for="co-city" data-i18n="cityLabel" class="block text-xs font-bold mb-1">City / Area (المدينة / المنطقة) *</label>
+                <select id="co-city" required onchange="onCityChange()" class="luxury-input">
+                  <option value="">Select City / Area...</option>
+                </select>
+                <input id="co-city-other" type="text" class="luxury-input mt-2 hidden" data-i18n-placeholder="cityOtherPlaceholder" placeholder="Specify City / Area..." />
+              </div>
+              <div>
+                <label for="co-district" data-i18n="districtLabel" class="block text-xs font-bold mb-1">District / Neighborhood (الحي / المنطقة الفرعية) *</label>
+                <select id="co-district" required onchange="onDistrictChange()" class="luxury-input">
+                  <option value="">Select District / Neighborhood...</option>
+                </select>
+                <input id="co-district-other" type="text" class="luxury-input mt-2 hidden" data-i18n-placeholder="districtOtherPlaceholder" placeholder="Specify District / Neighborhood..." />
+              </div>
+              <div>
+                <label for="co-street" data-i18n="streetBuildingLabel" class="block text-xs font-bold mb-1">Street, Building, Floor &amp; Apartment *</label>
+                <input id="co-street" type="text" required class="luxury-input" data-i18n-placeholder="streetBuildingPlaceholder" placeholder="e.g., Abbas El Akkad St, Building 12, Floor 4, Apt 8" />
+              </div>
+            </div>
+
+            <div>
+              <label data-i18n="orderNotes" class="block text-xs font-bold mb-1">Order Notes / Gift Card Message</label>
+              <textarea id="co-notes" rows="2" class="luxury-input" data-i18n-placeholder="notesPlaceholder" placeholder="Delivery time preference or note..."></textarea>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="bg-[#FDF2F4] border border-[#EABCC9] rounded-2xl p-5 sm:p-6 space-y-4">
+            <h2 data-i18n="coStep2" class="text-xl font-bold">2. Deposit Payment Method</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-[#EABCC9] cursor-pointer">
+                <input type="radio" name="paymentMethod" value="InstaPay (إنستا باي)" checked onchange="renderPaymentInstructions()" class="accent-[#D96C8A] w-4 h-4" />
+                <span class="text-sm font-bold">InstaPay (إنستا باي)</span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-[#EABCC9] cursor-pointer">
+                <input type="radio" name="paymentMethod" value="Vodafone Cash (فودافون كاش)" onchange="renderPaymentInstructions()" class="accent-[#D96C8A] w-4 h-4" />
+                <span class="text-sm font-bold">Vodafone Cash (فودافون كاش)</span>
+              </label>
+            </div>
+
+            <div class="bg-white border border-[#EABCC9] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-sm">
+              <div>
+                <p id="payment-account-label" class="text-[11px] uppercase tracking-wider opacity-65">InstaPay Handle / Link</p>
+                <p id="payment-account-value" class="font-bold break-all"></p>
+              </div>
+              <button type="button" onclick="copyPaymentAccount()" data-i18n="copyBtn" class="px-4 py-1.5 rounded-full bg-[#FDF2F4] border border-[#EABCC9] hover:bg-[#FCEBF0] text-xs font-bold">Copy</button>
+            </div>
+
+            <div id="payment-instructions-box" class="bg-white border border-[#F1DFE4] rounded-xl p-4 text-sm whitespace-pre-line leading-relaxed"></div>
+
+            <div>
+              <label data-i18n="uploadReceipt" class="block text-xs font-bold mb-1.5">Upload Payment Receipt Screenshot *</label>
+              <input id="co-receipt" type="file" accept="image/*" required onchange="handleReceiptUpload(event)" class="luxury-input text-xs" />
+              <div id="co-receipt-preview" class="mt-3 hidden">
+                <img id="co-receipt-img" src="" alt="Receipt Preview" class="max-h-48 rounded-xl border border-[#EABCC9]" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="lg:col-span-5">
+          <div class="bg-[#FDF2F4] border border-[#F1DFE4] rounded-2xl p-5 sm:p-6 space-y-4 sticky top-24">
+            <h2 data-i18n="orderSummary" class="text-xl font-bold">Order Summary</h2>
+            <div id="checkout-items" class="space-y-3 max-h-80 overflow-y-auto"></div>
+            <div class="border-t border-[#EABCC9] pt-3 space-y-2 text-sm">
+              <div class="flex justify-between"><span data-i18n="subtotal">Subtotal</span><span id="co-subtotal">0 EGP</span></div>
+              <div class="flex justify-between"><span id="co-shipping-label" data-i18n="shippingFeeLabel">Shipping Fee</span><span id="co-shipping" class="font-semibold">Select governorate</span></div>
+              <div class="flex justify-between text-base font-bold pt-2 border-t border-[#F1DFE4]"><span data-i18n="total">Total</span><span id="co-total">0 EGP</span></div>
+              <div class="flex justify-between text-base font-bold bg-white border border-[#EABCC9] rounded-xl p-3 text-[#D96C8A]">
+                <span data-i18n="requiredDeposit">Required Deposit Now</span>
+                <span id="co-deposit">0 EGP</span>
+              </div>
+              <div class="flex justify-between opacity-80"><span data-i18n="remainingBalance">Remaining Balance on Delivery</span><span id="co-remaining">0 EGP</span></div>
+            </div>
+            <button type="submit" data-i18n="submitOrderBtn" class="w-full py-3.5 rounded-full bg-[#D96C8A] text-white hover:bg-[#C65B79] transition font-bold text-sm shadow-sm">
+              Submit Order &amp; Receipt
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== CONTACT PAGE ==================== -->
+    <section id="page-contact" class="hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="bg-[#FDF2F4] border border-[#EABCC9] rounded-3xl p-6 sm:p-10 space-y-6">
+        <div class="text-center space-y-2">
+          <p data-i18n="boutiqueConcierge" class="text-xs uppercase tracking-[0.25em] text-[#D96C8A] font-bold">Boutique Concierge</p>
+          <h1 data-i18n="contactTitle" class="font-display text-3xl sm:text-4xl font-bold">Contact Tulips for Gifts</h1>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div class="bg-white border border-[#F1DFE4] rounded-2xl p-4">
+            <p data-i18n="phoneLabel" class="text-xs opacity-65">Phone</p>
+            <p id="contact-phone" class="text-base font-bold mt-1"></p>
+          </div>
+          <div class="bg-white border border-[#F1DFE4] rounded-2xl p-4">
+            <p data-i18n="shippingLabel" class="text-xs opacity-65">Shipping</p>
+            <p id="contact-location" class="text-base font-bold mt-1">Shipping all over Egypt</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <a id="contact-whatsapp" href="#" target="_blank" rel="noopener" class="px-6 py-3 rounded-full bg-white border border-[#EABCC9] hover:bg-[#FCEBF0] font-bold text-sm">WhatsApp</a>
+          <a id="contact-instagram" href="#" target="_blank" rel="noopener" class="px-6 py-3 rounded-full bg-white border border-[#EABCC9] hover:bg-[#FCEBF0] font-bold text-sm">Instagram</a>
+          <a id="contact-facebook" href="#" target="_blank" rel="noopener" class="px-6 py-3 rounded-full bg-white border border-[#EABCC9] hover:bg-[#FCEBF0] font-bold text-sm">Facebook</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN DASHBOARD PAGE ==================== -->
+    <section id="page-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <!-- Admin Auth (Zero default credentials shown) -->
+      <div id="admin-auth-screen" class="max-w-md mx-auto bg-[#FDF2F4] border border-[#EABCC9] rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="text-center space-y-1">
+          <h1 id="admin-auth-title" class="font-display text-2xl sm:text-3xl font-bold">Admin Access</h1>
+          <p class="text-xs sm:text-sm opacity-75">Enter your credentials to manage Tulips for Gifts.</p>
+        </div>
+
+        <form id="admin-setup-form" onsubmit="handleAdminSetup(event)" class="hidden space-y-4">
+          <div class="bg-white border border-[#EABCC9] rounded-xl p-3 text-xs opacity-85">
+            First-time setup: create your private admin username &amp; password (stored locally using salted SHA-256 hash).
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Admin Username *</label>
+            <input id="admin-setup-user" type="text" required autocomplete="off" class="luxury-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Admin Password *</label>
+            <input id="admin-setup-pass" type="password" required minlength="6" autocomplete="new-password" class="luxury-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Confirm Password *</label>
+            <input id="admin-setup-pass2" type="password" required minlength="6" autocomplete="new-password" class="luxury-input" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-[#D96C8A] text-white hover:bg-[#C65B79] font-bold text-sm">
+            Create Admin Account
+          </button>
+        </form>
+
+        <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs font-bold mb-1">Admin Username *</label>
+            <input id="admin-login-user" type="text" required autocomplete="off" class="luxury-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Admin Password *</label>
+            <input id="admin-login-pass" type="password" required autocomplete="current-password" class="luxury-input" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-[#D96C8A] text-white hover:bg-[#C65B79] font-bold text-sm">
+            Log In
+          </button>
+        </form>
+      </div>
+
+      <!-- Authenticated Dashboard -->
+      <div id="admin-dashboard" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-[#FDF2F4] border border-[#EABCC9] rounded-2xl p-5">
+          <div>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold">Tulips Admin Dashboard</h1>
+            <p class="text-xs opacity-75">Manage products, orders, customer photos, shipping fees, settings &amp; cloud sync.</p>
+          </div>
+          <button type="button" onclick="adminLogout()" class="px-5 py-2 rounded-full bg-[#1A1A1A] text-white text-xs font-bold">Log Out</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-[#F1DFE4] pb-3">
+          <button type="button" onclick="switchAdminTab('products')" id="tab-btn-products" class="px-4 py-2 rounded-full bg-[#FCEBF0] border border-[#EABCC9] text-xs font-bold">Products</button>
+          <button type="button" onclick="switchAdminTab('orders')" id="tab-btn-orders" class="px-4 py-2 rounded-full bg-white border border-[#F1DFE4] text-xs font-bold">Orders</button>
+          <button type="button" onclick="switchAdminTab('shipping')" id="tab-btn-shipping" class="px-4 py-2 rounded-full bg-white border border-[#F1DFE4] text-xs font-bold">Shipping Fees</button>
+          <button type="button" onclick="switchAdminTab('settings')" id="tab-btn-settings" class="px-4 py-2 rounded-full bg-white border border-[#F1DFE4] text-xs font-bold">Settings &amp; Payments</button>
+          <button type="button" onclick="switchAdminTab('backup')" id="tab-btn-backup" class="px-4 py-2 rounded-full bg-white border border-[#F1DFE4] text-xs font-bold">Backup</button>
+          <button type="button" onclick="switchAdminTab('supabase')" id="tab-btn-supabase" class="px-4 py-2 rounded-full bg-white border border-[#F1DFE4] text-xs font-bold">Supabase Free Cloud</button>
+        </div>
+
+        <!-- Products Tab -->
+        <div id="admin-tab-products" class="space-y-6">
+          <form onsubmit="saveAdminProduct(event)" class="bg-[#FDF2F4] border border-[#EABCC9] rounded-2xl p-5 space-y-4">
+            <h2 class="text-lg font-bold">Add / Edit Product</h2>
+            <input type="hidden" id="ap-id" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div><label class="block text-xs font-bold mb-1">Product Name *</label><input id="ap-name" type="text" required class="luxury-input" /></div>
+              <div><label class="block text-xs font-bold mb-1">Category *</label><input id="ap-category" type="text" required class="luxury-input" placeholder="Personalized Gifts" /></div>
+              <div><label class="block text-xs font-bold mb-1">Base Price (EGP) *</label><input id="ap-price" type="number" required min="0" class="luxury-input" /></div>
+              <div><label class="block text-xs font-bold mb-1">Discount (EGP)</label><input id="ap-discount" type="number" min="0" value="0" class="luxury-input" /></div>
+              <div><label class="block text-xs font-bold mb-1">Variants (e.g., Mini:200, Big:270)</label><input id="ap-variants" type="text" class="luxury-input" placeholder="Mini:200, Big:270" /></div>
+              <div><label class="block text-xs font-bold mb-1">Image URL</label><input id="ap-image" type="text" class="luxury-input" placeholder="https://..." /></div>
+            </div>
+            <div><label class="block text-xs font-bold mb-1">Description</label><textarea id="ap-desc" rows="2" class="luxury-input"></textarea></div>
+            <div class="flex flex-wrap items-center gap-6 text-xs font-bold">
+              <label class="flex items-center gap-2"><input id="ap-bestseller" type="checkbox" class="accent-[#D96C8A]" /> Best Seller</label>
+              <label class="flex items-center gap-2"><input id="ap-allow-upload" type="checkbox" class="accent-[#D96C8A]" /> Allow Photo Uploads</label>
+              <label class="flex items-center gap-2">Max Photos: <input id="ap-max-photos" type="number" min="0" max="50" value="0" class="luxury-input w-20 py-1" /></label>
+              <label class="flex items-center gap-2"><input id="ap-cover-page" type="checkbox" class="accent-[#D96C8A]" /> Separate Cover Page (1 Photo)</label>
+            </div>
+            <div class="flex gap-2">
+              <button type="submit" class="px-6 py-2.5 rounded-full bg-[#D96C8A] text-white font-bold text-xs">Save Product</button>
+              <button type="button" onclick="resetAdminProductForm()" class="px-5 py-2.5 rounded-full bg-white border border-[#F1DFE4] font-bold text-xs">Clear</button>
+            </div>
+          </form>
+          <div id="admin-products-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="admin-tab-orders" class="hidden space-y-4">
+          <div id="admin-orders-list" class="space-y-4"></div>
+        </div>
+
+        <!-- Shipping Fees Tab -->
+        <div id="admin-tab-shipping" class="hidden space-y-5">
+          <form onsubmit="saveAdminShippingFees(event)" class="bg-[#FDF2F4] border border-[#EABCC9] rounded-2xl p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold">Shipping Fees by Governorate (All 27)</h2>
+                <p class="text-xs opacity-75">Edit regional delivery fees in EGP. Updates reflect live in Checkout.</p>
+              </div>
+              <button type="submit" class="px-6 py-2.5 rounded-full bg-[#D96C8A] text-white font-bold text-xs">Save Shipping Fees</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white border border-[#F1DFE4] rounded-2xl p-4">
+              <div class="flex items-end gap-2">
+                <div class="flex-1">
+                  <label class="block text-xs font-bold mb-1">Set All Governorates (EGP)</label>
+                  <input id="as-ship-bulk" type="number" min="0" class="luxury-input" placeholder="e.g., 80" />
+                </div>
+                <button type="button" onclick="applyBulkShippingFee()" class="px-4 py-2.5 rounded-full bg-[#FDF2F4] border border-[#EABCC9] text-xs font-bold whitespace-nowrap">Apply to All</button>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Free Shipping Threshold (EGP, 0 = Disabled)</label>
+                <input id="as-ship-free-threshold" type="number" min="0" class="luxury-input" placeholder="0" />
+              </div>
+            </div>
+            <div id="admin-shipping-grid" class="space-y-5"></div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-6 py-2.5 rounded-full bg-[#D96C8A] text-white font-bold text-xs">Save Shipping Fees</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Settings & Payments Tab -->
+        <div id="admin-tab-settings" class="hidden space-y-6">
+          <form onsubmit="saveAdminSettings(event)" class="bg-[#FDF2F4] border border-[#EABCC9] rounded-2xl p-6 space-y-4">
+            <h2 class="text-lg font-bold">Boutique &amp; Payment Settings</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label class="block text-xs font-bold mb-1">Hero Title</label><input id="as-hero-title" type="text" class="luxury-input" /></div>
+              <div><label class="block text-xs font-bold mb-1">Hero Banner Image URL</label><input id="as-hero-img" type="text" class="luxury-input" /></div>
+              <div class="sm:col-span-2"><label class="block text-xs font-bold mb-1">Hero Subtitle</label><textarea id="as-hero-sub" rows="2" class="luxury-input"></textarea></div>
+              <div><label class="block text-xs font-bold mb-1">Phone Number</label><input id="as-phone" type="text" class="luxury-input" /></div>
+              <div><label class="block text-xs font-bold mb-1">WhatsApp Link</label><input id="as-whatsapp" type="text" class="luxury-input" /></div>
+              <div><label class="block text-xs font-bold mb-1">Instagram Link</label><input id="as-instagram" type="text" class="luxury-input" /></div>
+              <div><label class="block text-xs font-bold mb-1">Facebook Link</label><input id="as-facebook" type="text" class="luxury-input" /></div>
+              <div><label class="block text-xs font-bold mb-1">Required Deposit (EGP)</label><input id="as-deposit" type="number" min="0" class="luxury-input" /></div>
+              <div><label class="block text-xs font-bold mb-1">InstaPay Handle / Link</label><input id="as-instapay" type="text" class="luxury-input" /></div>
+              <div class="sm:col-span-2"><label class="block text-xs font-bold mb-1">InstaPay Instructions</label><textarea id="as-instapay-inst" rows="2" class="luxury-input"></textarea></div>
+              <div><label class="block text-xs font-bold mb-1">Vodafone Cash Number</label><input id="as-vfcash" type="text" class="luxury-input" /></div>
+              <div class="sm:col-span-2"><label class="block text-xs font-bold mb-1">Vodafone Cash Instructions</label><textarea id="as-vfcash-inst" rows="2" class="luxury-input"></textarea></div>
+            </div>
+            <button type="submit" class="px-6 py-2.5 rounded-full bg-[#D96C8A] text-white font-bold text-xs">Save Settings</button>
+          </form>
+
+          <!-- Custom Font Uploader -->
+          <div class="bg-white border border-[#EABCC9] rounded-2xl p-6 space-y-3 max-w-xl">
+            <h3 class="text-base font-bold">Custom English Font Uploader (Xb Niloofar)</h3>
+            <p class="text-xs opacity-75">Upload a <code>.ttf</code>, <code>.woff</code>, or <code>.woff2</code> file to override the English heading font live.</p>
+            <input type="file" accept=".ttf,.woff,.woff2" onchange="handleFontUpload(event)" class="luxury-input text-xs" />
+            <button type="button" onclick="clearCustomFont()" class="px-4 py-2 rounded-full bg-[#FDF2F4] border border-[#EABCC9] text-xs font-bold">Reset to Default Font</button>
+          </div>
+        </div>
+
+        <!-- Backup Tab -->
+        <div id="admin-tab-backup" class="hidden">
+          <div class="bg-[#FDF2F4] border border-[#EABCC9] rounded-2xl p-6 space-y-4 max-w-xl">
+            <h2 class="text-lg font-bold">Backup &amp; Restore (JSON)</h2>
+            <p class="text-xs opacity-80">Export your products, shipping fees, settings, and orders as a JSON file, or restore a previous backup.</p>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" onclick="exportStoreJSON()" class="px-6 py-2.5 rounded-full bg-[#D96C8A] text-white text-xs font-bold">Export JSON Backup</button>
+              <label class="px-6 py-2.5 rounded-full bg-white border border-[#EABCC9] text-xs font-bold cursor-pointer hover:bg-[#FCEBF0]">
+                Import JSON Backup
+                <input type="file" accept="application/json" onchange="importStoreJSON(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supabase Free Cloud Tab -->
+        <div id="admin-tab-supabase" class="hidden space-y-5">
+          <div class="bg-[#FDF2F4] border border-[#EABCC9] rounded-2xl p-6 space-y-4">
+            <h2 class="text-lg font-bold">Supabase Free Cloud Sync</h2>
+            <p class="text-xs opacity-80">Connect your free Supabase project so products, shipping fees, settings, and orders sync across devices.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label class="block text-xs font-bold mb-1">Supabase Project URL</label><input id="sb-url" type="url" class="luxury-input" placeholder="https://xxxx.supabase.co" /></div>
+              <div><label class="block text-xs font-bold mb-1">Anon / Publishable Key</label><input id="sb-key" type="text" class="luxury-input" placeholder="eyJ..." /></div>
+            </div>
+            <label class="flex items-center gap-2 text-xs font-bold">
+              <input id="sb-enabled" type="checkbox" class="accent-[#D96C8A]" /> Enable Cloud Sync with Supabase
+            </label>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="saveSupabaseConfig()" class="px-5 py-2 rounded-full bg-[#D96C8A] text-white text-xs font-bold">Save Config</button>
+              <button type="button" onclick="testSupabaseConnection()" class="px-5 py-2 rounded-full bg-white border border-[#EABCC9] text-xs font-bold">Test Connection</button>
+            </div>
+          </div>
+
+          <div class="bg-white border border-[#F1DFE4] rounded-2xl p-6 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold">SQL Schema (Run in Supabase SQL Editor)</h3>
+              <button type="button" onclick="copySupabaseSQL()" class="px-4 py-1.5 rounded-full bg-[#FDF2F4] border border-[#EABCC9] text-xs font-bold">Copy SQL</button>
+            </div>
+            <pre id="sb-sql-code" class="bg-[#FDF2F4] border border-[#F1DFE4] rounded-xl p-4 text-[11px] overflow-x-auto leading-relaxed">create table if not exists public.tulips_store (
+  id text primary key,
+  payload jsonb not null,
+  updated_at timestamp with time zone default now()
+);
+create table if not exists public.tulips_orders (
+  id text primary key,
+  customer_name text,
+  phone text,
+  status text,
+  payload jsonb not null,
+  created_at timestamp with time zone default now()
+);
+create table if not exists public.tulips_users (
+  id text primary key,
+  contact text unique not null,
+  name text,
+  salt text not null,
+  hash text not null,
+  created_at timestamp with time zone default now()
+);</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#FDF2F4] border-t border-[#F1DFE4] py-10 px-4 sm:px-6 lg:px-8 mt-12">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="text-center sm:text-start">
+        <p class="font-display text-lg font-bold">Tulips for Gifts</p>
+        <p data-i18n="footerTagline" class="text-xs opacity-70">Blush-Pink Luxury Boutique &bull; Shipping all over Egypt</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 font-bold">
+        <button type="button" onclick="showPage('home')" data-i18n="navHome" class="hover:text-[#D96C8A]">Home</button>
+        <button type="button" onclick="showPage('shop'); filterCategory('All')" data-i18n="navShop" class="hover:text-[#D96C8A]">Shop</button>
+        <button type="button" onclick="showPage('contact')" data-i18n="navContact" class="hover:text-[#D96C8A]">Contact</button>
+        <button type="button" onclick="showPage('admin')" data-i18n="navAdmin" class="px-4 py-1.5 rounded-full bg-white border border-[#EABCC9] hover:bg-[#FCEBF0] text-xs">Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PRODUCT MODAL ==================== -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border border-[#EABCC9] rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-7 relative">
+      <button type="button" onclick="closeProductModal()" class="sticky top-0 float-end w-9 h-9 rounded-full bg-[#FDF2F4] border border-[#EABCC9] font-bold z-10">&times;</button>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 clear-both">
+        <div class="rounded-2xl overflow-hidden border border-[#F1DFE4] bg-[#FDF2F4] aspect-square">
+          <img id="pm-img" src="" alt="" class="w-full h-full object-cover" onerror="handleImgFallback(this, 'Tulips for Gifts')" />
+        </div>
+        <div class="space-y-4">
+          <div>
+            <p id="pm-category" class="text-[11px] uppercase tracking-[0.2em] text-[#D96C8A] font-bold"></p>
+            <h2 id="pm-name" class="font-display text-2xl sm:text-3xl font-bold mt-1"></h2>
+            <p id="pm-price" class="text-xl font-bold mt-1 text-[#D96C8A]"></p>
+          </div>
+          <p id="pm-desc" class="text-sm opacity-80 leading-relaxed"></p>
+
+          <div id="pm-variants-wrap" class="hidden space-y-2">
+            <label data-i18n="selectSize" class="block text-xs font-bold">Select Size / Option</label>
+            <div id="pm-variants-list" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Separate Cover Page Slot (1 / 1 STRICT) -->
+          <div id="pm-cover-wrap" class="hidden space-y-2 pt-2 border-t border-[#F1DFE4]">
+            <div class="flex items-center justify-between">
+              <label data-i18n="coverPagePhoto" class="text-xs font-bold">Cover Page Photo</label>
+              <span id="pm-cover-count" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#FCEBF0] border border-[#EABCC9]">0 / 1</span>
+            </div>
+            <label id="pm-cover-dropzone" class="block border-2 border-dashed border-[#EABCC9] rounded-2xl p-4 text-center bg-[#FDF2F4] cursor-pointer transition text-xs">
+              <input id="pm-cover-input" type="file" accept="image/*" onchange="handleModalCoverSelect(event)" class="hidden" />
+              <span id="pm-cover-status" class="font-bold block">Click to upload Cover Page Photo (1 photo)</span>
+            </label>
+            <div id="pm-cover-preview" class="flex gap-2 flex-wrap"></div>
+          </div>
+
+          <!-- Inside Photos / General Photo Slot (STRICT LIMIT) -->
+          <div id="pm-photos-wrap" class="hidden space-y-2 pt-2 border-t border-[#F1DFE4]">
+            <div class="flex items-center justify-between">
+              <label id="pm-photos-label" class="text-xs font-bold">Upload Your Photos</label>
+              <span id="pm-photos-count" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[#FCEBF0] border border-[#EABCC9]">0 / 0</span>
+            </div>
+            <label id="pm-photo-dropzone"
+              ondragover="event.preventDefault();"
+              ondrop="handleModalPhotoDrop(event)"
+              class="block border-2 border-dashed border-[#EABCC9] rounded-2xl p-4 text-center bg-[#FDF2F4] cursor-pointer transition text-xs">
+              <input id="pm-photo-input" type="file" accept="image/*" multiple onchange="handleModalPhotoSelect(event)" class="hidden" />
+              <span id="pm-photo-status" class="font-bold block">Click to select or drag &amp; drop photos</span>
+              <span id="pm-photo-sub" class="opacity-70 block mt-1"></span>
+            </label>
+            <div id="pm-photos-preview" class="grid grid-cols-4 sm:grid-cols-5 gap-2"></div>
+          </div>
+
+          <div>
+            <label data-i18n="personalizationNote" class="block text-xs font-bold mb-1">Personalization Note (Optional)</label>
+            <textarea id="pm-note" rows="2" class="luxury-input text-xs" placeholder="Names, dates, ribbon color..."></textarea>
+          </div>
+
+          <button type="button" onclick="addModalProductToCart()" data-i18n="addToCart"
+            class="w-full py-3.5 rounded-full bg-[#D96C8A] text-white hover:bg-[#C65B79] font-bold text-sm shadow-sm">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOMER ACCOUNT MODAL ==================== -->
+  <div id="account-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white border border-[#EABCC9] rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 relative space-y-4">
+      <button type="button" onclick="closeAccountModal()" class="absolute top-4 end-4 w-8 h-8 rounded-full bg-[#FDF2F4] border border-[#EABCC9] font-bold">&times;</button>
+      <h2 data-i18n="myAccount" class="font-display text-2xl font-bold">My Account</h2>
+
+      <div id="account-guest-view" class="space-y-4">
+        <div class="flex gap-2">
+          <button type="button" id="acc-tab-login" onclick="switchAccountAuthTab('login')" data-i18n="logIn" class="flex-1 py-2 rounded-full bg-[#FCEBF0] border border-[#EABCC9] text-xs font-bold">Log In</button>
+          <button type="button" id="acc-tab-signup" onclick="switchAccountAuthTab('signup')" data-i18n="signUp" class="flex-1 py-2 rounded-full bg-white border border-[#F1DFE4] text-xs font-bold">Sign Up</button>
+        </div>
+        <form id="cust-login-form" onsubmit="handleCustomerLogin(event)" class="space-y-3">
+          <input id="cl-id" type="text" required class="luxury-input" data-i18n-placeholder="emailOrPhone" placeholder="Email or Phone" />
+          <input id="cl-pass" type="password" required class="luxury-input" data-i18n-placeholder="passwordPh" placeholder="Password" />
+          <button type="submit" data-i18n="logIn" class="w-full py-3 rounded-full bg-[#D96C8A] text-white font-bold text-sm">Log In</button>
+        </form>
+        <form id="cust-signup-form" onsubmit="handleCustomerSignup(event)" class="hidden space-y-3">
+          <input id="cs-name" type="text" required class="luxury-input" data-i18n-placeholder="fullNamePh" placeholder="Full Name" />
+          <input id="cs-id" type="text" required class="luxury-input" data-i18n-placeholder="emailOrPhone" placeholder="Email or Phone" />
+          <input id="cs-pass" type="password" required minlength="6" class="luxury-input" data-i18n-placeholder="passwordPh" placeholder="Password (min 6 chars)" />
+          <button type="submit" data-i18n="createAccount" class="w-full py-3 rounded-full bg-[#D96C8A] text-white font-bold text-sm">Create Account</button>
+        </form>
+      </div>
+
+      <div id="account-user-view" class="hidden space-y-4">
+        <div class="bg-[#FDF2F4] border border-[#F1DFE4] rounded-2xl p-4 text-sm">
+          <p id="acc-user-name" class="font-bold text-base"></p>
+          <p id="acc-user-contact" class="text-xs opacity-75"></p>
+        </div>
+        <div>
+          <h3 data-i18n="orderHistory" class="text-sm font-bold mb-2">Order History</h3>
+          <div id="acc-order-history" class="space-y-2 text-xs"></div>
+        </div>
+        <button type="button" onclick="customerLogout()" data-i18n="logOut" class="w-full py-2.5 rounded-full bg-[#1A1A1A] text-white text-xs font-bold">Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CART DRAWER ==================== -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 bg-black/45 flex justify-end">
+    <div class="w-full max-w-md bg-white h-full flex flex-col border-s border-[#F1DFE4]">
+      <div class="p-5 border-b border-[#F1DFE4] flex items-center justify-between bg-[#FDF2F4]">
+        <h2 data-i18n="yourShoppingBag" class="text-lg font-bold">Your Shopping Bag</h2>
+        <button type="button" onclick="closeCartDrawer()" class="w-9 h-9 rounded-full bg-white border border-[#EABCC9] font-bold">&times;</button>
+      </div>
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+      <div class="p-5 border-t border-[#F1DFE4] bg-[#FDF2F4] space-y-3">
+        <div class="flex justify-between text-base font-bold">
+          <span data-i18n="subtotal">Subtotal</span>
+          <span id="cart-subtotal">0 EGP</span>
+        </div>
+        <button type="button" onclick="closeCartDrawer(); openCheckoutPage();" data-i18n="proceedToCheckout"
+          class="w-full py-3.5 rounded-full bg-[#D96C8A] text-white hover:bg-[#C65B79] font-bold text-sm">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==================== KEYS & FALLBACK HELPER ==================== */
+    const STORE_KEY = 'tulips_for_gifts_store_v9';
+    const CART_KEY = 'tulips_for_gifts_cart_v9';
+    const FONT_KEY = 'tulips_for_gifts_font_v1';
+    const ADMIN_AUTH_KEY = 'tulips_for_gifts_admin_auth_v2';
+    const CUSTOMERS_KEY = 'tulips_for_gifts_customers_v2';
+    const SESSION_CUST_KEY = 'tulips_for_gifts_session_cust_v2';
+    const SUPABASE_KEY = 'tulips_for_gifts_supabase_v2';
+    const LANG_KEY = 'tulips_for_gifts_lang_v1';
+
+    function handleImgFallback(img, label) {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = '1';
+      img.src = 'https://placehold.co/800x600/FCEBF0/D96C8A?text=' + encodeURIComponent(label || 'Tulips for Gifts');
+    }
+
+    /* ==================== I18N ==================== */
+    const I18N = {
+      en: {
+        navHome: 'Home', navShop: 'Shop', navShopAll: 'Shop All Gifts', navPersonalized: 'Personalized',
+        navPersonalizedGifts: 'Personalized Gifts', navContact: 'Contact', navContactUs: 'Contact Us',
+        navBag: 'Cart', navAdmin: 'Admin', myAccount: 'My Account',
+        shippingAllOver: 'Shipping all over Egypt',
+        announcementDeposit: 'InstaPay & Vodafone Cash Deposits Accepted',
+        shopNow: 'Shop Now', curatedEdit: 'Curated Edit', featuredCollections: 'Featured Collections',
+        mostLoved: 'Most Loved', bestSellers: 'Best Sellers', viewAllGifts: 'View All Gifts',
+        madeForMemories: 'Made For Your Memories', customizeMemoriesBook: 'Customize Memories Book',
+        personalizedDesc: 'Design your <strong>Memories Book</strong> with a dedicated <strong>Cover Page Photo (1)</strong> plus <strong>19 Inside Photos</strong>, or customize our signature <strong>Medal Album</strong> with up to <strong>16 photos</strong>.',
+        boutiqueCatalog: 'Boutique Catalog', searchPlaceholder: 'Search gifts, Memories Book, Medal Album...',
+        continueShopping: '← Continue Shopping', checkoutTitle: 'Checkout & Deposit Confirmation',
+        pendingVerification: 'Pending Deposit Verification',
+        orderReceivedPrefix: 'Your order',
+        orderReceivedSuffix: 'has been received. Our team will verify your payment receipt manually and update your order status.',
+        backToHome: 'Back to Home', coStep1: '1. Customer & Delivery Information', signInAutofill: 'Sign in to auto-fill',
+        fullName: 'Full Name *', phoneEgypt: 'Phone Number (Egypt) *', deliveryAddress: 'Delivery Address *',
+        governorateLabel: 'Governorate *', selectGovernorate: 'Select Governorate...',
+        cityLabel: 'City / Area *', selectCity: 'Select City / Area...', cityOtherPlaceholder: 'Specify City / Area...',
+        districtLabel: 'District / Neighborhood *', selectDistrict: 'Select District / Neighborhood...', districtOtherPlaceholder: 'Specify District / Neighborhood...',
+        streetBuildingLabel: 'Street, Building, Floor & Apartment *',
+        streetBuildingPlaceholder: 'e.g., Abbas El Akkad St, Building 12, Floor 4, Apt 8',
+        otherOption: 'Other / Specify',
+        orderNotes: 'Order Notes / Gift Card Message', notesPlaceholder: 'Delivery time preference or note...',
+        coStep2: '2. Deposit Payment Method', copyBtn: 'Copy', uploadReceipt: 'Upload Payment Receipt Screenshot *',
+        orderSummary: 'Order Summary', subtotal: 'Subtotal', total: 'Total',
+        requiredDeposit: 'Required Deposit Now', remainingBalance: 'Remaining Balance on Delivery',
+        submitOrderBtn: 'Submit Order & Receipt', boutiqueConcierge: 'Boutique Concierge',
+        shippingFeeLabel: 'Shipping Fee', selectGovToCalc: 'Select governorate to calculate',
+        freeShippingBadge: 'Free Shipping',
+        shippingBadgeText: (govName, fee) => fee === 0 ? `Shipping to ${govName}: Free` : `Shipping to ${govName}: ${fee.toLocaleString()} EGP`,
+        contactTitle: 'Contact Tulips for Gifts', phoneLabel: 'Phone', shippingLabel: 'Shipping',
+        footerTagline: 'Blush-Pink Luxury Boutique • Shipping all over Egypt',
+        yourShoppingBag: 'Your Shopping Bag', proceedToCheckout: 'Proceed to Checkout',
+        addToCart: 'Add to Cart', customizeUpload: 'Customize & Upload', quickView: 'Quick View',
+        emptyBag: 'Your shopping bag is empty.', noMatch: 'No gifts match your search.',
+        selectSize: 'Select Size / Option', coverPagePhoto: 'Cover Page Photo', coverPageLabel: 'Cover Page',
+        coverUploadPrompt: 'Click to upload Cover Page Photo (1 photo)',
+        coverLimitReached: 'Limit reached — remove photo to replace',
+        insidePhotos: 'Inside Photos', uploadYourPhotos: 'Upload Your Photos',
+        dropPrompt: 'Click to select or drag & drop photos',
+        limitReached: 'Limit reached — remove a photo to replace',
+        personalizationNote: 'Personalization Note (Optional)',
+        copiedToast: 'Copied to clipboard', addedToast: 'Added to cart',
+        limitToast: (max) => `Maximum ${max} photos allowed. Extra photos were ignored.`,
+        fullLimitToast: (max) => `Maximum ${max} photos reached. Remove a photo to replace.`,
+        coverFullToast: 'Cover Page Photo limit (1 / 1) reached. Remove it to replace.',
+        coverExtraToast: 'Only 1 Cover Page Photo allowed. Extra files ignored.',
+        giftsAvailable: (n) => `${n} gift(s) available`,
+        slotsRemaining: (rem, max) => `${rem} slot(s) remaining (max ${max}).`,
+        maxSelected: (max) => `Maximum ${max} photos selected.`,
+        instapayLabel: 'InstaPay Handle / Link', vfcashLabel: 'Vodafone Cash Wallet Number',
+        logIn: 'Log In', signUp: 'Sign Up', createAccount: 'Create Account', logOut: 'Log Out',
+        orderHistory: 'Order History', emailOrPhone: 'Email or Phone', passwordPh: 'Password', fullNamePh: 'Full Name'
+      },
+      ar: {
+        navHome: 'الرئيسية', navShop: 'المتجر', navShopAll: 'تسوق جميع الهدايا', navPersonalized: 'هدايا مخصصة',
+        navPersonalizedGifts: 'هدايا مخصصة', navContact: 'تواصل معنا', navContactUs: 'تواصل معنا',
+        navBag: 'السلة', navAdmin: 'الأدمن', myAccount: 'حسابي',
+        shippingAllOver: 'شحن لجميع أنحاء مصر',
+        announcementDeposit: 'نقبل العربون عبر إنستا باي وفودافون كاش',
+        shopNow: 'تسوق الآن', curatedEdit: 'مجموعات مختارة', featuredCollections: 'الأقسام المميزة',
+        mostLoved: 'الأكثر طلباً', bestSellers: 'الأكثر مبيعاً', viewAllGifts: 'عرض جميع الهدايا',
+        madeForMemories: 'مصممة لذكرياتكم', customizeMemoriesBook: 'صمّم Memories Book',
+        personalizedDesc: 'صمّم <strong>Memories Book</strong> مع خانة منفصلة لـ <strong>صورة الغلاف (1)</strong> بالإضافة إلى <strong>19 صورة داخلية</strong>، أو اختر <strong>Medal Album</strong> حتى <strong>16 صورة</strong>.',
+        boutiqueCatalog: 'كتالوج المتجر', searchPlaceholder: 'ابحث عن الهدايا، Memories Book، Medal Album...',
+        continueShopping: '← متابعة التسوق', checkoutTitle: 'إتمام الطلب وتأكيد العربون',
+        pendingVerification: 'في انتظار مراجعة العربون',
+        orderReceivedPrefix: 'تم استلام طلبك رقم',
+        orderReceivedSuffix: 'بنجاح. سيقوم فريقنا بمراجعة إيصال التحويل يدوياً وتحديث حالة الطلب.',
+        backToHome: 'العودة للرئيسية', coStep1: '1. بيانات العميل والتوصيل', signInAutofill: 'سجل الدخول للملء التلقائي',
+        fullName: 'الاسم الكامل *', phoneEgypt: 'رقم الهاتف (مصر) *', deliveryAddress: 'عنوان التوصيل *',
+        governorateLabel: 'المحافظة *', selectGovernorate: 'اختر المحافظة...',
+        cityLabel: 'المدينة / المنطقة *', selectCity: 'اختر المدينة / المنطقة...', cityOtherPlaceholder: 'اكتب اسم المدينة أو المنطقة...',
+        districtLabel: 'الحي / المنطقة الفرعية *', selectDistrict: 'اختر الحي أو المنطقة...', districtOtherPlaceholder: 'اكتب اسم الحي أو المنطقة...',
+        streetBuildingLabel: 'الشارع، العقار، الدور، الشقة *',
+        streetBuildingPlaceholder: 'مثال: شارع عباس العقاد، عمارة 12، الدور 4، شقة 8',
+        otherOption: 'أخرى / تحديد يدوي',
+        orderNotes: 'ملاحظات الطلب / رسالة البطاقة', notesPlaceholder: 'موعد التوصيل المفضل أو ملاحظة...',
+        coStep2: '2. طريقة دفع العربون', copyBtn: 'نسخ', uploadReceipt: 'رفع صورة إيصال التحويل *',
+        orderSummary: 'ملخص الطلب', subtotal: 'المجموع الفرعي', total: 'الإجمالي',
+        requiredDeposit: 'العربون المطلوب الآن', remainingBalance: 'المبلغ المتبقي عند الاستلام',
+        submitOrderBtn: 'إرسال الطلب والإيصال', boutiqueConcierge: 'خدمة العملاء',
+        shippingFeeLabel: 'سعر الشحن', selectGovToCalc: 'اختر المحافظة لحساب الشحن',
+        freeShippingBadge: 'شحن مجاني',
+        shippingBadgeText: (govName, fee) => fee === 0 ? `الشحن إلى ${govName}: مجاني` : `الشحن إلى ${govName}: ${fee.toLocaleString()} جنيه`,
+        contactTitle: 'تواصل مع Tulips for Gifts', phoneLabel: 'الهاتف', shippingLabel: 'الشحن',
+        footerTagline: 'متجر هدايا فاخر • شحن لجميع أنحاء مصر',
+        yourShoppingBag: 'سلة التسوق', proceedToCheckout: 'متابعة لإتمام الطلب',
+        addToCart: 'أضف للسلة', customizeUpload: 'تخصيص ورفع الصور', quickView: 'عرض سريع',
+        emptyBag: 'سلة التسوق فارغة حالياً.', noMatch: 'لا توجد هدايا مطابقة لبحثك.',
+        selectSize: 'اختر الحجم / النوع', coverPagePhoto: 'صورة الغلاف (Cover Page)', coverPageLabel: 'صورة الغلاف',
+        coverUploadPrompt: 'اضغط لرفع صورة الغلاف (صورة واحدة)',
+        coverLimitReached: 'تم الوصول للحد الأقصى — احذف الصورة لاستبدالها',
+        insidePhotos: 'الصور الداخلية', uploadYourPhotos: 'ارفع صورك',
+        dropPrompt: 'اضغط لاختيار الصور أو اسحبها هنا',
+        limitReached: 'تم الوصول للحد الأقصى — احذف صورة لاستبدالها',
+        personalizationNote: 'ملاحظة التخصيص (اختياري)',
+        copiedToast: 'تم النسخ', addedToast: 'تمت الإضافة للسلة',
+        limitToast: (max) => `الحد الأقصى ${max} صورة فقط. تم تجاهل الصور الزائدة.`,
+        fullLimitToast: (max) => `تم الوصول للحد الأقصى (${max} صورة). احذف صورة لاستبدالها.`,
+        coverFullToast: 'تم الوصول للحد الأقصى لصورة الغلاف (1 / 1).',
+        coverExtraToast: 'مسموح بصورة غلاف واحدة فقط.',
+        giftsAvailable: (n) => `${n} هدية متاحة`,
+        slotsRemaining: (rem, max) => `متبقي ${rem} صورة (الحد الأقصى ${max}).`,
+        maxSelected: (max) => `تم تحديد الحد الأقصى (${max} صورة).`,
+        instapayLabel: 'حساب / رابط إنستا باي', vfcashLabel: 'رقم محفظة فودافون كاش',
+        logIn: 'تسجيل الدخول', signUp: 'حساب جديد', createAccount: 'إنشاء حساب', logOut: 'تسجيل الخروج',
+        orderHistory: 'طلباتي السابقة', emailOrPhone: 'البريد الإلكتروني أو الهاتف', passwordPh: 'كلمة المرور', fullNamePh: 'الاسم الكامل'
+      }
+    };
+
+    let currentLang = localStorage.getItem(LANG_KEY) === 'ar' ? 'ar' : 'en';
+    function t(key, ...args) {
+      const val = (I18N[currentLang] && I18N[currentLang][key] !== undefined) ? I18N[currentLang][key] : I18N.en[key];
+      return typeof val === 'function' ? val(...args) : val;
+    }
+
+    /* ==================== CATEGORY IMAGES ==================== */
+    const CATEGORY_IMAGES = {
+      'Personalized Gifts': 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80',
+      'Luxury Boxes': 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80',
+      'Gift Hampers': 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80'
+    };
+
+    /* ==================== EGYPT 27 GOVERNORATES, CITIES & DISTRICTS ==================== */
+    const EGYPT_GEO = [
+      { id: 'cairo', en: 'Cairo', ar: 'القاهرة', cities: [
+        { id: 'cairo-city', en: 'Cairo', ar: 'مدينة القاهرة', districts: [
+          { en: 'Nasr City', ar: 'مدينة نصر' }, { en: 'Heliopolis', ar: 'مصر الجديدة' },
+          { en: 'Maadi', ar: 'المعادي' }, { en: 'Zamalek', ar: 'الزمالك' },
+          { en: 'Shubra', ar: 'شبرا' }, { en: 'Downtown', ar: 'وسط البلد' },
+          { en: 'Mokattam', ar: 'المقطم' }, { en: 'Helwan', ar: 'حلوان' }
+        ]},
+        { id: 'new-cairo', en: 'New Cairo', ar: 'القاهرة الجديدة', districts: [
+          { en: 'Fifth Settlement', ar: 'التجمع الخامس' }, { en: 'First Settlement', ar: 'التجمع الأول' },
+          { en: 'Rehab City', ar: 'الرحاب' }, { en: 'Madinaty', ar: 'مدينتي' }, { en: 'El Shorouk', ar: 'الشروق' }
+        ]}
+      ]},
+      { id: 'giza', en: 'Giza', ar: 'الجيزة', cities: [
+        { id: 'giza-city', en: 'Giza', ar: 'مدينة الجيزة', districts: [
+          { en: 'Dokki', ar: 'الدقي' }, { en: 'Mohandessin', ar: 'المهندسين' },
+          { en: 'Haram', ar: 'الهرم' }, { en: 'Faisal', ar: 'فيصل' }, { en: 'Agouza', ar: 'العجوزة' }
+        ]},
+        { id: 'sheikh-zayed', en: 'Sheikh Zayed', ar: 'الشيخ زايد', districts: [
+          { en: 'Zayed 1–8', ar: 'زايد 1–8' }, { en: 'New Zayed', ar: 'زايد الجديدة' }
+        ]},
+        { id: '6th-october', en: '6th of October', ar: 'السادس من أكتوبر', districts: [
+          { en: 'El Motamayez', ar: 'الحي المتميز' }, { en: 'Hadayek October', ar: 'حدائق أكتوبر' }, { en: 'Al-Ahram Gardens', ar: 'حدائق الأهرام' }
+        ]}
+      ]},
+      { id: 'qaliubiya', en: 'Qalyubia', ar: 'القليوبية', cities: [
+        { id: 'banha', en: 'Banha', ar: 'بنها', districts: [{ en: 'Banha Center', ar: 'وسط بنها' }, { en: 'El Villal', ar: 'الفلل' }] },
+        { id: 'obour', en: 'Obour City', ar: 'مدينة العبور', districts: [{ en: 'Obour Districts', ar: 'أحياء العبور' }] },
+        { id: 'shoubra-el-kheima', en: 'Shubra El Kheima', ar: 'شبرا الخيمة', districts: [{ en: 'East Shubra', ar: 'شرق شبرا' }, { en: 'West Shubra', ar: 'غرب شبرا' }] }
+      ]},
+      { id: 'alexandria', en: 'Alexandria', ar: 'الإسكندرية', cities: [
+        { id: 'alex-city', en: 'Alexandria', ar: 'مدينة الإسكندرية', districts: [
+          { en: 'Smouha', ar: 'سموحة' }, { en: 'Stanley', ar: 'ستانلي' }, { en: 'Gleem', ar: 'جليم' },
+          { en: 'Sidi Gaber', ar: 'سيدي جابر' }, { en: 'Miami', ar: 'ميامي' }, { en: 'Agami', ar: 'العجمي' }
+        ]},
+        { id: 'borg-el-arab', en: 'Borg El Arab', ar: 'برج العرب', districts: [{ en: 'New Borg El Arab', ar: 'برج العرب الجديدة' }] }
+      ]},
+      { id: 'dakahlia', en: 'Dakahlia', ar: 'الدقهلية', cities: [
+        { id: 'mansoura', en: 'Mansoura', ar: 'المنصورة', districts: [{ en: 'Toriel', ar: 'توريل' }, { en: 'Talkha', ar: 'طلخا' }, { en: 'El Mashaya', ar: 'المشاية' }] },
+        { id: 'mit-ghamr', en: 'Mit Ghamr', ar: 'ميت غمر', districts: [{ en: 'Mit Ghamr Center', ar: 'وسط ميت غمر' }] }
+      ]},
+      { id: 'gharbia', en: 'Gharbia', ar: 'الغربية', cities: [
+        { id: 'tanta', en: 'Tanta', ar: 'طنطا', districts: [{ en: 'El Bahr St', ar: 'شارع البحر' }, { en: 'Stadium Area', ar: 'الاستاد' }] },
+        { id: 'mahalla', en: 'El Mahalla El Kubra', ar: 'المحلة الكبرى', districts: [{ en: 'Mahalla Center', ar: 'وسط المحلة' }] }
+      ]},
+      { id: 'sharkia', en: 'Sharqia', ar: 'الشرقية', cities: [
+        { id: 'zagazig', en: 'Zagazig', ar: 'الزقازيق', districts: [{ en: 'El Qawmia', ar: 'القومية' }, { en: 'Zagazig Center', ar: 'وسط الزقازيق' }] },
+        { id: '10th-ramadan', en: '10th of Ramadan', ar: 'العاشر من رمضان', districts: [{ en: 'Ordoneiya', ar: 'الأردنية' }, { en: '10th Districts', ar: 'أحياء العاشر' }] }
+      ]},
+      { id: 'menofia', en: 'Monufia', ar: 'المنوفية', cities: [
+        { id: 'shebin', en: 'Shebin El Kom', ar: 'شبين الكوم', districts: [{ en: 'Shebin Center', ar: 'وسط شبين' }] },
+        { id: 'sadat', en: 'Sadat City', ar: 'مدينة السادات', districts: [{ en: 'Sadat Districts', ar: 'أحياء السادات' }] }
+      ]},
+      { id: 'beheira', en: 'Beheira', ar: 'البحيرة', cities: [
+        { id: 'damanhour', en: 'Damanhour', ar: 'دمنهور', districts: [{ en: 'Damanhour Center', ar: 'وسط دمنهور' }] },
+        { id: 'kafr-el-dawar', en: 'Kafr El Dawar', ar: 'كفر الدوار', districts: [{ en: 'Center', ar: 'الوسط' }] }
+      ]},
+      { id: 'kafr-el-sheikh', en: 'Kafr El Sheikh', ar: 'كفر الشيخ', cities: [
+        { id: 'kfs-city', en: 'Kafr El Sheikh', ar: 'مدينة كفر الشيخ', districts: [{ en: 'KFS Center', ar: 'وسط كفر الشيخ' }] },
+        { id: 'desouk', en: 'Desouk', ar: 'دسوق', districts: [{ en: 'Desouk Center', ar: 'وسط دسوق' }] }
+      ]},
+      { id: 'damietta', en: 'Damietta', ar: 'دمياط', cities: [
+        { id: 'damietta-city', en: 'Damietta', ar: 'مدينة دمياط', districts: [{ en: 'New Damietta', ar: 'دمياط الجديدة' }, { en: 'Ras El Bar', ar: 'رأس البر' }] }
+      ]},
+      { id: 'port-said', en: 'Port Said', ar: 'بورسعيد', cities: [
+        { id: 'ps-city', en: 'Port Said', ar: 'مدينة بورسعيد', districts: [{ en: 'Port Fouad', ar: 'بورفؤاد' }, { en: 'El Sharq', ar: 'الشرق' }] }
+      ]},
+      { id: 'ismailia', en: 'Ismailia', ar: 'الإسماعيلية', cities: [
+        { id: 'ism-city', en: 'Ismailia', ar: 'مدينة الإسماعيلية', districts: [{ en: 'Sheikh Zayed Dist.', ar: 'حي الشيخ زايد' }, { en: 'Sultan Hussein', ar: 'السلطان حسين' }] }
+      ]},
+      { id: 'suez', en: 'Suez', ar: 'السويس', cities: [
+        { id: 'suez-city', en: 'Suez', ar: 'مدينة السويس', districts: [{ en: 'Arbaeen', ar: 'الأربعين' }, { en: 'Ain Sokhna', ar: 'العين السخنة' }] }
+      ]},
+      { id: 'fayoum', en: 'Fayoum', ar: 'الفيوم', cities: [
+        { id: 'fayoum-city', en: 'Fayoum', ar: 'مدينة الفيوم', districts: [{ en: 'New Fayoum', ar: 'الفيوم الجديدة' }, { en: 'El Mesalla', ar: 'المسلة' }] }
+      ]},
+      { id: 'beni-suef', en: 'Beni Suef', ar: 'بني سويف', cities: [
+        { id: 'bs-city', en: 'Beni Suef', ar: 'مدينة بني سويف', districts: [{ en: 'New Beni Suef', ar: 'بني سويف الجديدة' }] }
+      ]},
+      { id: 'minya', en: 'Minya', ar: 'المنيا', cities: [
+        { id: 'minya-city', en: 'Minya', ar: 'مدينة المنيا', districts: [{ en: 'New Minya', ar: 'المنيا الجديدة' }, { en: 'Ard Sultan', ar: 'أرض سلطان' }] }
+      ]},
+      { id: 'assiut', en: 'Assiut', ar: 'أسيوط', cities: [
+        { id: 'assiut-city', en: 'Assiut', ar: 'مدينة أسيوط', districts: [{ en: 'New Assiut', ar: 'أسيوط الجديدة' }, { en: 'El Ghomhoria', ar: 'الجمهورية' }] }
+      ]},
+      { id: 'sohag', en: 'Sohag', ar: 'سوهاج', cities: [
+        { id: 'sohag-city', en: 'Sohag', ar: 'مدينة سوهاج', districts: [{ en: 'Sohag Center', ar: 'وسط سوهاج' }, { en: 'Akhmim', ar: 'أخميم' }] }
+      ]},
+      { id: 'qena', en: 'Qena', ar: 'قنا', cities: [
+        { id: 'qena-city', en: 'Qena', ar: 'مدينة قنا', districts: [{ en: 'New Qena', ar: 'قنا الجديدة' }, { en: 'Nag Hammadi', ar: 'نجع حمادي' }] }
+      ]},
+      { id: 'luxor', en: 'Luxor', ar: 'الأقصر', cities: [
+        { id: 'luxor-city', en: 'Luxor', ar: 'مدينة الأقصر', districts: [{ en: 'East Bank', ar: 'البر الشرقي' }, { en: 'West Bank', ar: 'البر الغربي' }] }
+      ]},
+      { id: 'aswan', en: 'Aswan', ar: 'أسوان', cities: [
+        { id: 'aswan-city', en: 'Aswan', ar: 'مدينة أسوان', districts: [{ en: 'New Aswan', ar: 'أسوان الجديدة' }, { en: 'Corniche', ar: 'الكورنيش' }] }
+      ]},
+      { id: 'red-sea', en: 'Red Sea', ar: 'البحر الأحمر', cities: [
+        { id: 'hurghada', en: 'Hurghada', ar: 'الغردقة', districts: [{ en: 'El Gouna', ar: 'الجونة' }, { en: 'Dahhar', ar: 'الدهار' }, { en: 'El Kawther', ar: 'الكوثر' }] },
+        { id: 'marsa-alam', en: 'Marsa Alam', ar: 'مرسى علم', districts: [{ en: 'Port Ghalib', ar: 'بورتو غالب' }] }
+      ]},
+      { id: 'new-valley', en: 'New Valley', ar: 'الوادي الجديد', cities: [
+        { id: 'kharga', en: 'Kharga', ar: 'الخارجة', districts: [{ en: 'Kharga Center', ar: 'وسط الخارجة' }] },
+        { id: 'dakhla', en: 'Dakhla', ar: 'الداخلة', districts: [{ en: 'Mut', ar: 'موط' }] }
+      ]},
+      { id: 'matrouh', en: 'Matrouh', ar: 'مطروح', cities: [
+        { id: 'marsa-matrouh', en: 'Marsa Matrouh', ar: 'مرسى مطروح', districts: [{ en: 'New Alamein', ar: 'العلمين الجديدة' }, { en: 'North Coast', ar: 'الساحل الشمالي' }] }
+      ]},
+      { id: 'north-sinai', en: 'North Sinai', ar: 'شمال سيناء', cities: [
+        { id: 'arish', en: 'Arish', ar: 'العريش', districts: [{ en: 'Arish Center', ar: 'وسط العريش' }] }
+      ]},
+      { id: 'south-sinai', en: 'South Sinai', ar: 'جنوب سيناء', cities: [
+        { id: 'sharm', en: 'Sharm El Sheikh', ar: 'شرم الشيخ', districts: [{ en: 'Naama Bay', ar: 'خليج نعمة' }, { en: 'Hadaba', ar: 'الهضبة' }] },
+        { id: 'dahab', en: 'Dahab', ar: 'دهب', districts: [{ en: 'Mashraba', ar: 'المشربة' }] }
+      ]}
+    ];
+
+    /* ==================== EXACT REGIONAL SHIPPING FEES (ALL 27) ==================== */
+    const DEFAULT_SHIPPING_FEES = {
+      cairo: 75, giza: 75, qaliubiya: 75,
+      alexandria: 80,
+      dakahlia: 90, gharbia: 90, sharkia: 90, menofia: 90, beheira: 90, 'kafr-el-sheikh': 90, damietta: 90,
+      'port-said': 90, ismailia: 90, suez: 90,
+      fayoum: 90, 'beni-suef': 90, minya: 90, assiut: 90,
+      sohag: 110, qena: 110, luxor: 110, aswan: 110,
+      'red-sea': 120, 'new-valley': 120, matrouh: 120, 'north-sinai': 120, 'south-sinai': 120
+    };
+
+    const SHIPPING_ZONES = [
+      { titleEn: 'Greater Cairo (75 EGP)', titleAr: 'القاهرة الكبرى (75 جنيه)', ids: ['cairo', 'giza', 'qaliubiya'] },
+      { titleEn: 'Alexandria (80 EGP)', titleAr: 'الإسكندرية (80 جنيه)', ids: ['alexandria'] },
+      { titleEn: 'Delta (90 EGP)', titleAr: 'الدلتا (90 جنيه)', ids: ['dakahlia', 'gharbia', 'sharkia', 'menofia', 'beheira', 'kafr-el-sheikh', 'damietta'] },
+      { titleEn: 'Canal Cities (90 EGP)', titleAr: 'مدن القناة (90 جنيه)', ids: ['port-said', 'ismailia', 'suez'] },
+      { titleEn: 'North Upper Egypt (90 EGP)', titleAr: 'شمال الصعيد (90 جنيه)', ids: ['fayoum', 'beni-suef', 'minya', 'assiut'] },
+      { titleEn: 'South Upper Egypt (110 EGP)', titleAr: 'جنوب الصعيد (110 جنيه)', ids: ['sohag', 'qena', 'luxor', 'aswan'] },
+      { titleEn: 'Remote Areas (120 EGP)', titleAr: 'المناطق النائية (120 جنيه)', ids: ['red-sea', 'new-valley', 'matrouh', 'north-sinai', 'south-sinai'] }
+    ];
+
+    /* ==================== DEFAULT STORE ==================== */
+    const DEFAULT_STORE = {
+      settings: {
+        heroTitle: 'Tulips for Gifts',
+        heroSubtitle: 'Timeless blush-pink bouquets, curated luxury gift boxes, and custom keepsakes crafted to turn every moment into an heirloom.',
+        heroImage: 'https://images.unsplash.com/photo-1561181286-d3fee7d55ef6?auto=format&fit=crop&w=1200&q=80',
+        phone: '+20 10 0000 0000',
+        whatsapp: 'https://wa.me/201000000000',
+        instagram: 'https://instagram.com/',
+        facebook: 'https://facebook.com/',
+        depositAmount: 100,
+        freeShippingThreshold: 0,
+        shippingFees: { ...DEFAULT_SHIPPING_FEES },
+        instapayHandle: 'tulipsforgifts@instapay',
+        instapayInstructions: '1. Open InstaPay app.\n2. Send the deposit amount to the handle above.\n3. Upload a screenshot of the confirmation below.',
+        vodafoneCashNumber: '01000000000',
+        vodafoneCashInstructions: '1. Dial *9*7*Number*Amount# or use Ana Vodafone.\n2. Transfer the required deposit.\n3. Upload a screenshot of the receipt below.'
+      },
+      products: [
+        {
+          id: 'p-memories-book',
+          name: 'Memories Book',
+          category: 'Personalized Gifts',
+          price: 200,
+          discount: 0,
+          variants: [{ label: 'Mini', price: 200 }, { label: 'Big', price: 270 }],
+          description: 'Our signature keepsake book with a dedicated Cover Page Photo (1 photo) plus 19 Inside Photos. Available in Mini and Big sizes.',
+          image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80',
+          bestSeller: true,
+          allowUpload: true,
+          maxPhotos: 19,
+          hasCoverPage: true
+        },
+        {
+          id: 'p-medal-album',
+          name: 'Medal Album',
+          category: 'Personalized Gifts',
+          price: 200,
+          discount: 0,
+          variants: [{ label: 'Small', price: 200 }, { label: 'Big', price: 250 }],
+          description: 'A delicate custom medal photo album holding up to 16 cherished memories. Available in Small and Big sizes.',
+          image: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=80',
+          bestSeller: true,
+          allowUpload: true,
+          maxPhotos: 16,
+          hasCoverPage: false
+        },
+        {
+          id: 'p-blush-tulip-box',
+          name: 'Blush Tulip Luxury Box',
+          category: 'Luxury Boxes',
+          price: 450,
+          discount: 0,
+          variants: [],
+          description: 'Hand-arranged blush tulips presented in a minimalist keepsake box with satin ribbon.',
+          image: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80',
+          bestSeller: true,
+          allowUpload: false,
+          maxPhotos: 0,
+          hasCoverPage: false
+        },
+        {
+          id: 'p-rose-hamper',
+          name: 'Signature Gift Hamper',
+          category: 'Gift Hampers',
+          price: 650,
+          discount: 0,
+          variants: [],
+          description: 'Curated luxury hamper featuring scented candle, artisanal treats, and a custom greeting card.',
+          image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80',
+          bestSeller: true,
+          allowUpload: false,
+          maxPhotos: 0,
+          hasCoverPage: false
+        }
+      ],
+      orders: []
+    };
+
+    let storeData = loadStore();
+    let cart = loadCart();
+    let selectedCategory = 'All';
+    let receiptDataUrl = '';
+    let currentModalProduct = null;
+    let selectedVariant = null;
+    let modalCoverPhoto = null;
+    let modalUploadedPhotos = [];
+    let currentModalMaxPhotos = 0;
+    let isAdminLoggedIn = false;
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!parsed.settings) parsed.settings = {};
+          parsed.settings.shippingFees = { ...DEFAULT_SHIPPING_FEES, ...(parsed.settings.shippingFees || {}) };
+          if (parsed.settings.freeShippingThreshold === undefined) parsed.settings.freeShippingThreshold = 0;
+          return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STORE));
+    }
+    function saveStore() { localStorage.setItem(STORE_KEY, JSON.stringify(storeData)); }
+    function loadCart() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; } }
+    function saveCart() { localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCartBadge(); }
+
+    /* ==================== LANGUAGE ==================== */
+    function applyLanguage() {
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      const btn = document.getElementById('lang-toggle-btn');
+      if (btn) btn.textContent = currentLang === 'ar' ? 'EN' : 'العربية';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const val = t(el.getAttribute('data-i18n'));
+        if (val !== undefined) el.innerHTML = val;
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const val = t(el.getAttribute('data-i18n-placeholder'));
+        if (val !== undefined) el.setAttribute('placeholder', val);
+      });
+
+      updateAccountHeaderLabel();
+      populateGovernorateDropdown();
+      renderHome();
+      renderShopProducts();
+      renderCartDrawer();
+      renderCheckoutSummary();
+      renderPaymentInstructions();
+      renderContact();
+      if (currentModalProduct) {
+        renderModalCoverPreview();
+        renderModalPhotoPreviews();
+      }
+    }
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      localStorage.setItem(LANG_KEY, currentLang);
+      applyLanguage();
+    }
+
+    /* ==================== CASCADING EGYPT DROPDOWNS ==================== */
+    function populateGovernorateDropdown() {
+      const govSel = document.getElementById('co-governorate');
+      if (!govSel) return;
+      const prev = govSel.value;
+      govSel.innerHTML = `<option value="">${t('selectGovernorate')}</option>` + EGYPT_GEO.map(g =>
+        `<option value="${g.id}">${currentLang === 'ar' ? g.ar : g.en}</option>`
+      ).join('');
+      if (prev) govSel.value = prev;
+      onGovernorateChange(true);
+    }
+
+    function onGovernorateChange(preserve = false) {
+      const govSel = document.getElementById('co-governorate');
+      const citySel = document.getElementById('co-city');
+      const cityOther = document.getElementById('co-city-other');
+      if (!govSel || !citySel) return;
+      const prevCity = preserve ? citySel.value : '';
+      const gov = EGYPT_GEO.find(g => g.id === govSel.value);
+
+      citySel.innerHTML = `<option value="">${t('selectCity')}</option>`;
+      if (gov) {
+        citySel.innerHTML += gov.cities.map(c =>
+          `<option value="${c.id}">${currentLang === 'ar' ? c.ar : c.en}</option>`
+        ).join('');
+      }
+      citySel.innerHTML += `<option value="__other__">${t('otherOption')}</option>`;
+      if (prevCity && [...citySel.options].some(o => o.value === prevCity)) citySel.value = prevCity;
+      cityOther.classList.toggle('hidden', citySel.value !== '__other__');
+      cityOther.required = citySel.value === '__other__';
+      onCityChange(preserve);
+      renderCheckoutSummary();
+    }
+
+    function onCityChange(preserve = false) {
+      const govSel = document.getElementById('co-governorate');
+      const citySel = document.getElementById('co-city');
+      const cityOther = document.getElementById('co-city-other');
+      const distSel = document.getElementById('co-district');
+      if (!govSel || !citySel || !distSel) return;
+      const prevDist = preserve ? distSel.value : '';
+
+      cityOther.classList.toggle('hidden', citySel.value !== '__other__');
+      cityOther.required = citySel.value === '__other__';
+
+      const gov = EGYPT_GEO.find(g => g.id === govSel.value);
+      const city = gov ? gov.cities.find(c => c.id === citySel.value) : null;
+
+      distSel.innerHTML = `<option value="">${t('selectDistrict')}</option>`;
+      if (city && city.districts) {
+        distSel.innerHTML += city.districts.map(d =>
+          `<option value="${d.en} (${d.ar})">${currentLang === 'ar' ? d.ar : d.en}</option>`
+        ).join('');
+      }
+      distSel.innerHTML += `<option value="__other__">${t('otherOption')}</option>`;
+      if (prevDist && [...distSel.options].some(o => o.value === prevDist)) distSel.value = prevDist;
+      onDistrictChange();
+    }
+
+    function onDistrictChange() {
+      const distSel = document.getElementById('co-district');
+      const distOther = document.getElementById('co-district-other');
+      if (!distSel || !distOther) return;
+      const isOther = distSel.value === '__other__';
+      distOther.classList.toggle('hidden', !isOther);
+      distOther.required = isOther;
+    }
+
+    /* ==================== CRYPTO & TOAST ==================== */
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    function randomSalt() {
+      return Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-red-50 border-red-300 text-red-900' : 'bg-[#FDF2F4] border-[#EABCC9] text-[#1A1A1A]';
+      el.className = `pointer-events-auto border rounded-2xl px-4 py-3 text-xs font-bold shadow-md transition ${bg}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3600);
+    }
+
+    /* ==================== NAVIGATION ==================== */
+    function showPage(page) {
+      ['home', 'shop', 'checkout', 'contact', 'admin'].forEach(p => {
+        const el = document.getElementById(`page-${p}`);
+        if (el) el.classList.toggle('hidden', p !== page);
+      });
+      if (page === 'home') renderHome();
+      if (page === 'shop') renderShopProducts();
+      if (page === 'checkout') openCheckoutPage(false);
+      if (page === 'contact') renderContact();
+      if (page === 'admin') renderAdminView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+
+    /* ==================== IMAGE COMPRESSION ==================== */
+    function compressImageFile(file, maxW = 540, quality = 0.68) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(null);
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* ==================== RENDER HOME / SHOP / CONTACT ==================== */
+    function renderHome() {
+      const s = storeData.settings;
+      document.getElementById('hero-title').textContent = s.heroTitle;
+      document.getElementById('hero-subtitle').textContent = s.heroSubtitle;
+      const heroImg = document.getElementById('hero-banner-img');
+      if (heroImg && s.heroImage) heroImg.src = s.heroImage;
+
+      const cats = [...new Set(storeData.products.map(p => p.category))];
+      document.getElementById('featured-categories-grid').innerHTML = cats.map(cat => {
+        const img = CATEGORY_IMAGES[cat] || 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80';
+        const safeCat = cat.replace(/'/g, "\\'");
+        return `
+          <button type="button" onclick="showPage('shop'); filterCategory('${safeCat}')"
+            class="group relative overflow-hidden rounded-3xl border border-[#F1DFE4] hover:border-[#EABCC9] transition bg-[#FDF2F4] aspect-[4/3]">
+            <img src="${img}" alt="${cat}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="handleImgFallback(this, '${safeCat}')" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent flex items-end justify-center p-5">
+              <span class="text-white font-display text-xl sm:text-2xl font-bold drop-shadow">${cat}</span>
+            </div>
+          </button>`;
+      }).join('');
+
+      document.getElementById('bestsellers-grid').innerHTML = storeData.products.filter(p => p.bestSeller).map(productCardHTML).join('');
+      document.getElementById('personalized-grid').innerHTML = storeData.products.filter(p => p.category === 'Personalized Gifts').map(productCardHTML).join('');
+    }
+
+    function filterCategory(cat) {
+      selectedCategory = cat;
+      renderShopProducts();
+    }
+
+    function renderShopProducts() {
+      const cats = ['All', ...new Set(storeData.products.map(p => p.category))];
+      document.getElementById('category-pills').innerHTML = cats.map(cat => `
+        <button type="button" onclick="filterCategory('${cat.replace(/'/g, "\\'")}')"
+          class="px-4 py-1.5 rounded-full border text-xs font-bold transition ${selectedCategory === cat ? 'bg-[#D96C8A] text-white border-[#D96C8A]' : 'bg-white border-[#F1DFE4] hover:border-[#EABCC9]'}">
+          ${cat}
+        </button>`).join('');
+
+      const q = (document.getElementById('shop-search').value || '').toLowerCase();
+      const filtered = storeData.products.filter(p =>
+        (selectedCategory === 'All' || p.category === selectedCategory) &&
+        (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
+      );
+      document.getElementById('shop-count').textContent = t('giftsAvailable', filtered.length);
+      document.getElementById('shop-products-grid').innerHTML = filtered.length
+        ? filtered.map(productCardHTML).join('')
+        : `<p class="col-span-full text-center py-12 opacity-70">${t('noMatch')}</p>`;
+    }
+
+    function productCardHTML(p) {
+      const hasVariants = p.variants && p.variants.length > 0;
+      const basePrice = hasVariants ? Math.min(...p.variants.map(v => v.price)) : p.price;
+      const finalPrice = Math.max(0, basePrice - (p.discount || 0));
+      const safeName = p.name.replace(/'/g, "\\'");
+      return `
+        <div class="group bg-white border border-[#F1DFE4] rounded-3xl overflow-hidden flex flex-col hover:border-[#EABCC9] hover:shadow-sm transition">
+          <div class="relative aspect-square bg-[#FDF2F4] overflow-hidden cursor-pointer" onclick="openProductModal('${p.id}')">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="handleImgFallback(this, '${safeName}')" />
+            <button type="button" onclick="event.stopPropagation(); openProductModal('${p.id}')"
+              class="absolute bottom-3 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition bg-white/95 border border-[#EABCC9] px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap shadow-sm">
+              ${t('quickView')}
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="text-center">
+              <p class="text-[11px] uppercase tracking-[0.18em] text-[#D96C8A] font-bold mb-1">${p.category}</p>
+              <h3 class="text-lg font-bold leading-snug cursor-pointer hover:text-[#D96C8A]" onclick="openProductModal('${p.id}')">${p.name}</h3>
+              <div class="mt-2 flex items-center justify-center gap-2">
+                <span class="text-base font-bold">${hasVariants ? 'From ' : ''}${finalPrice.toLocaleString()} EGP</span>
+                ${p.discount > 0 ? `<span class="text-sm line-through opacity-50">${basePrice.toLocaleString()} EGP</span>` : ''}
+              </div>
+            </div>
+            <button type="button" onclick="${p.allowUpload ? `openProductModal('${p.id}')` : `quickAddToCart('${p.id}')`}"
+              class="w-full py-2.5 rounded-full bg-[#FDF2F4] border border-[#EABCC9] hover:bg-[#D96C8A] hover:text-white hover:border-[#D96C8A] transition font-bold text-sm">
+              ${p.allowUpload ? t('customizeUpload') : t('addToCart')}
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function renderContact() {
+      const s = storeData.settings;
+      document.getElementById('contact-phone').textContent = s.phone;
+      document.getElementById('contact-location').textContent = t('shippingAllOver');
+      document.getElementById('contact-whatsapp').href = s.whatsapp || '#';
+      document.getElementById('contact-instagram').href = s.instagram || '#';
+      document.getElementById('contact-facebook').href = s.facebook || '#';
+    }
+
+    /* ==================== PRODUCT MODAL & STRICT PHOTO LIMITS ==================== */
+    function openProductModal(id) {
+      const p = storeData.products.find(x => x.id === id);
+      if (!p) return;
+      currentModalProduct = p;
+      selectedVariant = (p.variants && p.variants.length) ? p.variants[0] : null;
+      modalCoverPhoto = null;
+      modalUploadedPhotos = [];
+      currentModalMaxPhotos = p.maxPhotos || 0;
+
+      document.getElementById('pm-img').src = p.image;
+      document.getElementById('pm-category').textContent = p.category;
+      document.getElementById('pm-name').textContent = p.name;
+      document.getElementById('pm-desc').textContent = p.description || '';
+      document.getElementById('pm-note').value = '';
+      updateModalPrice();
+
+      const vWrap = document.getElementById('pm-variants-wrap');
+      if (p.variants && p.variants.length) {
+        vWrap.classList.remove('hidden');
+        renderModalVariants();
+      } else {
+        vWrap.classList.add('hidden');
+      }
+
+      document.getElementById('pm-cover-wrap').classList.toggle('hidden', !p.hasCoverPage);
+      document.getElementById('pm-photos-wrap').classList.toggle('hidden', !(p.allowUpload && currentModalMaxPhotos > 0));
+      document.getElementById('pm-photos-label').textContent = p.hasCoverPage ? t('insidePhotos') : t('uploadYourPhotos');
+
+      renderModalCoverPreview();
+      renderModalPhotoPreviews();
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+      currentModalProduct = null;
+    }
+    function updateModalPrice() {
+      if (!currentModalProduct) return;
+      const base = selectedVariant ? selectedVariant.price : currentModalProduct.price;
+      const final = Math.max(0, base - (currentModalProduct.discount || 0));
+      document.getElementById('pm-price').textContent = `${final.toLocaleString()} EGP`;
+    }
+    function renderModalVariants() {
+      document.getElementById('pm-variants-list').innerHTML = currentModalProduct.variants.map((v, i) => `
+        <button type="button" onclick="selectModalVariant(${i})"
+          class="px-4 py-2 rounded-full border text-xs font-bold transition ${selectedVariant && selectedVariant.label === v.label ? 'bg-[#D96C8A] text-white border-[#D96C8A]' : 'bg-white border-[#F1DFE4] hover:border-[#EABCC9]'}">
+          ${v.label} — ${v.price} EGP
+        </button>`).join('');
+    }
+    function selectModalVariant(idx) {
+      selectedVariant = currentModalProduct.variants[idx];
+      updateModalPrice();
+      renderModalVariants();
+    }
+
+    // Strict Cover Page (1 / 1)
+    async function handleModalCoverSelect(event) {
+      if (modalCoverPhoto) { showToast(t('coverFullToast'), 'error'); event.target.value = ''; return; }
+      const files = Array.from(event.target.files || []).filter(f => f.type.startsWith('image/'));
+      if (!files.length) return;
+      if (files.length > 1) showToast(t('coverExtraToast'), 'error');
+      const compressed = await compressImageFile(files[0]);
+      if (compressed) modalCoverPhoto = compressed;
+      event.target.value = '';
+      renderModalCoverPreview();
+    }
+    function removeModalCoverPhoto() { modalCoverPhoto = null; renderModalCoverPreview(); }
+    function renderModalCoverPreview() {
+      const isFull = !!modalCoverPhoto;
+      document.getElementById('pm-cover-count').textContent = `${isFull ? 1 : 0} / 1`;
+      const input = document.getElementById('pm-cover-input');
+      const dz = document.getElementById('pm-cover-dropzone');
+      input.disabled = isFull;
+      dz.classList.toggle('dropzone-locked', isFull);
+      document.getElementById('pm-cover-status').textContent = isFull ? t('coverLimitReached') : t('coverUploadPrompt');
+
+      document.getElementById('pm-cover-preview').innerHTML = modalCoverPhoto ? `
+        <div class="relative w-20 h-20 rounded-xl overflow-hidden border-2 border-[#D96C8A]">
+          <img src="${modalCoverPhoto}" class="w-full h-full object-cover" alt="Cover Page" />
+          <span class="absolute bottom-0 inset-x-0 bg-black/65 text-white text-[9px] text-center py-0.5">${t('coverPageLabel')}</span>
+          <button type="button" onclick="removeModalCoverPhoto()" class="absolute top-1 end-1 w-5 h-5 rounded-full bg-white text-black text-xs font-bold leading-none">&times;</button>
+        </div>` : '';
+    }
+
+    // Strict Inside / Album Photos (19 / 19 or 16 / 16)
+    async function processUploadedPhotos(files) {
+      const imageFiles = Array.from(files || []).filter(f => f.type.startsWith('image/'));
+      if (!imageFiles.length) return;
+      const remaining = currentModalMaxPhotos - modalUploadedPhotos.length;
+      if (remaining <= 0) {
+        showToast(t('fullLimitToast', currentModalMaxPhotos), 'error');
+        updatePhotoDropzoneState();
+        return;
+      }
+      const hadExtra = imageFiles.length > remaining;
+      for (const file of imageFiles.slice(0, remaining)) {
+        const compressed = await compressImageFile(file);
+        if (compressed) modalUploadedPhotos.push(compressed);
+      }
+      if (hadExtra) showToast(t('limitToast', currentModalMaxPhotos), 'error');
+      renderModalPhotoPreviews();
+    }
+    function handleModalPhotoSelect(event) { processUploadedPhotos(event.target.files); event.target.value = ''; }
+    function handleModalPhotoDrop(event) {
+      event.preventDefault();
+      if (modalUploadedPhotos.length >= currentModalMaxPhotos) {
+        showToast(t('fullLimitToast', currentModalMaxPhotos), 'error');
+        return;
+      }
+      processUploadedPhotos(event.dataTransfer.files);
+    }
+    function removeModalPhoto(idx) { modalUploadedPhotos.splice(idx, 1); renderModalPhotoPreviews(); }
+    function updatePhotoDropzoneState() {
+      const isFull = modalUploadedPhotos.length >= currentModalMaxPhotos;
+      document.getElementById('pm-photo-input').disabled = isFull;
+      document.getElementById('pm-photo-dropzone').classList.toggle('dropzone-locked', isFull);
+      document.getElementById('pm-photo-status').textContent = isFull ? t('limitReached') : t('dropPrompt');
+      const rem = Math.max(0, currentModalMaxPhotos - modalUploadedPhotos.length);
+      document.getElementById('pm-photo-sub').textContent = isFull ? t('maxSelected', currentModalMaxPhotos) : t('slotsRemaining', rem, currentModalMaxPhotos);
+      document.getElementById('pm-photos-count').textContent = `${modalUploadedPhotos.length} / ${currentModalMaxPhotos}`;
+    }
+    function renderModalPhotoPreviews() {
+      updatePhotoDropzoneState();
+      document.getElementById('pm-photos-preview').innerHTML = modalUploadedPhotos.map((src, i) => `
+        <div class="relative aspect-square rounded-xl overflow-hidden border border-[#EABCC9]">
+          <img src="${src}" class="w-full h-full object-cover" alt="Photo ${i+1}" />
+          <button type="button" onclick="removeModalPhoto(${i})" class="absolute top-1 end-1 w-5 h-5 rounded-full bg-white text-black text-xs font-bold leading-none">&times;</button>
+        </div>`).join('');
+    }
+
+    /* ==================== CART & CHECKOUT ==================== */
+    function quickAddToCart(id) {
+      const p = storeData.products.find(x => x.id === id);
+      if (!p) return;
+      cart.push({ uid: Date.now() + Math.random(), id: p.id, name: p.name, variant: '', price: Math.max(0, p.price - (p.discount || 0)), image: p.image, qty: 1, coverPhoto: null, photos: [], note: '' });
+      saveCart(); renderCartDrawer();
+      showToast(`${t('addedToast')}: ${p.name}`);
+      openCartDrawer();
+    }
+    function addModalProductToCart() {
+      const p = currentModalProduct;
+      if (!p) return;
+      const base = selectedVariant ? selectedVariant.price : p.price;
+      cart.push({
+        uid: Date.now() + Math.random(),
+        id: p.id, name: p.name, variant: selectedVariant ? selectedVariant.label : '',
+        price: Math.max(0, base - (p.discount || 0)),
+        image: p.image, qty: 1,
+        coverPhoto: modalCoverPhoto,
+        photos: [...modalUploadedPhotos],
+        note: document.getElementById('pm-note').value.trim()
+      });
+      saveCart(); renderCartDrawer(); closeProductModal();
+      showToast(`${t('addedToast')}: ${p.name}`);
+      openCartDrawer();
+    }
+    function removeCartItem(idx) { cart.splice(idx, 1); saveCart(); renderCartDrawer(); renderCheckoutSummary(); }
+    function updateCartBadge() { document.getElementById('cart-badge').textContent = cart.reduce((s, i) => s + i.qty, 0); }
+    function openCartDrawer() { document.getElementById('cart-drawer').classList.remove('hidden'); renderCartDrawer(); }
+    function closeCartDrawer() { document.getElementById('cart-drawer').classList.add('hidden'); }
+
+    function renderCartDrawer() {
+      const c = document.getElementById('cart-items-container');
+      if (!cart.length) {
+        c.innerHTML = `<p class="text-center text-sm opacity-70 py-10">${t('emptyBag')}</p>`;
+        document.getElementById('cart-subtotal').textContent = '0 EGP';
+        return;
+      }
+      let subtotal = 0;
+      c.innerHTML = cart.map((item, i) => {
+        subtotal += item.price * item.qty;
+        const meta = (item.coverPhoto || item.photos.length)
+          ? `<p class="text-[11px] opacity-75 mt-1">${item.coverPhoto ? `<strong>${t('coverPageLabel')}</strong> (1)` : ''}${item.coverPhoto && item.photos.length ? ' + ' : ''}${item.photos.length ? `${item.photos.length} ${t('insidePhotos')}` : ''}</p>`
+          : '';
+        return `
+          <div class="flex gap-3 p-3 rounded-2xl border border-[#F1DFE4] bg-[#FDF2F4]/60">
+            <img src="${item.image}" class="w-16 h-16 rounded-xl object-cover border border-[#EABCC9]" onerror="handleImgFallback(this, 'Gift')" />
+            <div class="flex-1 text-xs">
+              <div class="flex justify-between font-bold">
+                <span>${item.name}${item.variant ? ` (${item.variant})` : ''}</span>
+                <button type="button" onclick="removeCartItem(${i})" class="text-red-700 font-bold">&times;</button>
+              </div>
+              <p class="font-bold mt-0.5 text-[#D96C8A]">${item.price.toLocaleString()} EGP</p>
+              ${meta}
+            </div>
+          </div>`;
+      }).join('');
+      document.getElementById('cart-subtotal').textContent = `${subtotal.toLocaleString()} EGP`;
+    }
+
+    function openCheckoutPage(navigate = true) {
+      if (navigate) showPage('checkout');
+      document.getElementById('checkout-confirmation').classList.add('hidden');
+      document.getElementById('checkout-form').classList.remove('hidden');
+      autofillCheckoutFromCustomer();
+      populateGovernorateDropdown();
+      renderCheckoutSummary();
+      renderPaymentInstructions();
+    }
+
+    function getShippingFeeForGov(govId, subtotal) {
+      if (!govId) return null;
+      const threshold = Number(storeData.settings.freeShippingThreshold || 0);
+      if (threshold > 0 && subtotal >= threshold) return 0;
+      const fees = storeData.settings.shippingFees || DEFAULT_SHIPPING_FEES;
+      return Number(fees[govId] !== undefined ? fees[govId] : (DEFAULT_SHIPPING_FEES[govId] || 0));
+    }
+
+    function renderCheckoutSummary() {
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const govSel = document.getElementById('co-governorate');
+      const govId = govSel ? govSel.value : '';
+      const govObj = EGYPT_GEO.find(g => g.id === govId);
+      const shippingFee = getShippingFeeForGov(govId, subtotal);
+      const grandTotal = subtotal + (shippingFee !== null ? shippingFee : 0);
+      const deposit = Math.min(grandTotal, Number(storeData.settings.depositAmount || 0));
+      const remaining = Math.max(0, grandTotal - deposit);
+
+      document.getElementById('checkout-items').innerHTML = cart.map(item => `
+        <div class="bg-white border border-[#F1DFE4] rounded-xl p-3 text-xs space-y-1">
+          <div class="flex justify-between font-bold">
+            <span>${item.name}${item.variant ? ` (${item.variant})` : ''}</span>
+            <span>${item.price.toLocaleString()} EGP</span>
+          </div>
+          ${item.coverPhoto ? `<span class="inline-block px-2 py-0.5 rounded bg-[#FCEBF0] border border-[#EABCC9] font-bold text-[10px]">${t('coverPageLabel')}</span>` : ''}
+          ${item.photos.length ? `<div class="opacity-75">${item.photos.length} ${t('insidePhotos')}</div>` : ''}
+        </div>`).join('');
+
+      const badge = document.getElementById('co-gov-shipping-badge');
+      const shipLabel = document.getElementById('co-shipping-label');
+      const shipVal = document.getElementById('co-shipping');
+      if (govObj && shippingFee !== null) {
+        const gName = currentLang === 'ar' ? govObj.ar : govObj.en;
+        badge.textContent = t('shippingBadgeText', gName, shippingFee);
+        shipLabel.textContent = `${t('shippingFeeLabel')} (${gName})`;
+        shipVal.textContent = shippingFee === 0 ? t('freeShippingBadge') : `${shippingFee.toLocaleString()} EGP`;
+      } else {
+        badge.textContent = t('selectGovToCalc');
+        shipLabel.textContent = t('shippingFeeLabel');
+        shipVal.textContent = t('selectGovToCalc');
+      }
+
+      document.getElementById('co-subtotal').textContent = `${subtotal.toLocaleString()} EGP`;
+      document.getElementById('co-total').textContent = `${grandTotal.toLocaleString()} EGP`;
+      document.getElementById('co-deposit').textContent = `${deposit.toLocaleString()} EGP`;
+      document.getElementById('co-remaining').textContent = `${remaining.toLocaleString()} EGP`;
+    }
+
+    function renderPaymentInstructions() {
+      const method = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'InstaPay (إنستا باي)';
+      const isInsta = method.includes('InstaPay');
+      document.getElementById('payment-account-label').textContent = isInsta ? t('instapayLabel') : t('vfcashLabel');
+      document.getElementById('payment-account-value').textContent = isInsta ? storeData.settings.instapayHandle : storeData.settings.vodafoneCashNumber;
+      document.getElementById('payment-instructions-box').textContent = isInsta ? storeData.settings.instapayInstructions : storeData.settings.vodafoneCashInstructions;
+    }
+
+    function copyPaymentAccount() {
+      const val = document.getElementById('payment-account-value').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = val; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      showToast(t('copiedToast'));
+    }
+
+    async function handleReceiptUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      receiptDataUrl = await compressImageFile(file, 700, 0.72);
+      if (receiptDataUrl) {
+        document.getElementById('co-receipt-img').src = receiptDataUrl;
+        document.getElementById('co-receipt-preview').classList.remove('hidden');
+      }
+    }
+
+    function submitOrder(event) {
+      event.preventDefault();
+      if (!cart.length) { showToast(t('emptyBag'), 'error'); return; }
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const govId = document.getElementById('co-governorate').value;
+      const govObj = EGYPT_GEO.find(g => g.id === govId);
+      const shippingFee = getShippingFeeForGov(govId, subtotal) || 0;
+      const grandTotal = subtotal + shippingFee;
+      const deposit = Math.min(grandTotal, Number(storeData.settings.depositAmount || 0));
+      const orderId = 'TLP-' + Math.floor(100000 + Math.random() * 900000);
+      const cust = getCurrentCustomer();
+
+      const governorate = govObj ? `${govObj.en} (${govObj.ar})` : '';
+      const cityVal = document.getElementById('co-city').value;
+      const cityObj = govObj ? govObj.cities.find(c => c.id === cityVal) : null;
+      const city = cityVal === '__other__' ? document.getElementById('co-city-other').value.trim() : (cityObj ? `${cityObj.en} (${cityObj.ar})` : cityVal);
+      const distVal = document.getElementById('co-district').value;
+      const district = distVal === '__other__' ? document.getElementById('co-district-other').value.trim() : distVal;
+      const streetBuilding = document.getElementById('co-street').value.trim();
+
+      const order = {
+        id: orderId, date: new Date().toISOString(), customerId: cust ? cust.id : null,
+        name: document.getElementById('co-name').value.trim(),
+        phone: document.getElementById('co-phone').value.trim(),
+        governorate, city, district, streetBuilding,
+        address: `${governorate} - ${city} - ${district} - ${streetBuilding}`,
+        notes: document.getElementById('co-notes').value.trim(),
+        paymentMethod: document.querySelector('input[name="paymentMethod"]:checked').value,
+        receipt: receiptDataUrl, items: JSON.parse(JSON.stringify(cart)),
+        subtotal, shippingFee, total: grandTotal, deposit,
+        status: 'Pending Deposit Verification'
+      };
+      storeData.orders.unshift(order);
+      saveStore();
+      cart = []; saveCart(); receiptDataUrl = '';
+
+      document.getElementById('checkout-form').classList.add('hidden');
+      document.getElementById('checkout-confirmation').classList.remove('hidden');
+      document.getElementById('conf-order-id').textContent = orderId;
+      document.getElementById('conf-summary').innerHTML = `
+        <p><strong>${t('governorateLabel').replace(' *','')}:</strong> ${order.governorate}</p>
+        <p><strong>${t('cityLabel').replace(' *','')}:</strong> ${order.city}</p>
+        <p><strong>${t('districtLabel').replace(' *','')}:</strong> ${order.district}</p>
+        <p><strong>${t('streetBuildingLabel').replace(' *','')}:</strong> ${order.streetBuilding}</p>
+        <p><strong>${t('subtotal')}:</strong> ${order.subtotal.toLocaleString()} EGP</p>
+        <p><strong>${t('shippingFeeLabel')}:</strong> ${order.shippingFee === 0 ? t('freeShippingBadge') : order.shippingFee.toLocaleString() + ' EGP'}</p>
+        <p><strong>${t('total')}:</strong> ${order.total.toLocaleString()} EGP</p>
+        <p><strong>${t('requiredDeposit')}:</strong> ${order.deposit.toLocaleString()} EGP</p>`;
+    }
+
+    /* ==================== CUSTOMER ACCOUNTS ==================== */
+    function getCustomers() { try { return JSON.parse(localStorage.getItem(CUSTOMERS_KEY)) || []; } catch (e) { return []; } }
+    function saveCustomers(list) { localStorage.setItem(CUSTOMERS_KEY, JSON.stringify(list)); }
+    function getCurrentCustomer() {
+      const id = localStorage.getItem(SESSION_CUST_KEY);
+      return id ? (getCustomers().find(c => c.id === id) || null) : null;
+    }
+    function updateAccountHeaderLabel() {
+      const cust = getCurrentCustomer();
+      document.getElementById('header-account-label').textContent = cust ? cust.name.split(' ')[0] : t('myAccount');
+    }
+    function autofillCheckoutFromCustomer() {
+      const cust = getCurrentCustomer();
+      if (!cust) return;
+      const n = document.getElementById('co-name');
+      const p = document.getElementById('co-phone');
+      if (n && !n.value) n.value = cust.name;
+      if (p && !p.value && /^\+?\d+$/.test(cust.contact)) p.value = cust.contact;
+    }
+    function openAccountModal() { document.getElementById('account-modal').classList.remove('hidden'); renderAccountModal(); }
+    function closeAccountModal() { document.getElementById('account-modal').classList.add('hidden'); }
+    function switchAccountAuthTab(tab) {
+      document.getElementById('cust-login-form').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('cust-signup-form').classList.toggle('hidden', tab !== 'signup');
+      document.getElementById('acc-tab-login').className = `flex-1 py-2 rounded-full border text-xs font-bold ${tab === 'login' ? 'bg-[#FCEBF0] border-[#EABCC9]' : 'bg-white border-[#F1DFE4]'}`;
+      document.getElementById('acc-tab-signup').className = `flex-1 py-2 rounded-full border text-xs font-bold ${tab === 'signup' ? 'bg-[#FCEBF0] border-[#EABCC9]' : 'bg-white border-[#F1DFE4]'}`;
+    }
+    async function handleCustomerSignup(event) {
+      event.preventDefault();
+      const name = document.getElementById('cs-name').value.trim();
+      const contact = document.getElementById('cs-id').value.trim().toLowerCase();
+      const pass = document.getElementById('cs-pass').value;
+      const list = getCustomers();
+      if (list.some(c => c.contact === contact)) { showToast('Account already exists.', 'error'); return; }
+      const salt = randomSalt();
+      const hash = await sha256(salt + pass);
+      const user = { id: 'cust-' + Date.now(), name, contact, salt, hash };
+      list.push(user); saveCustomers(list);
+      localStorage.setItem(SESSION_CUST_KEY, user.id);
+      updateAccountHeaderLabel(); renderAccountModal();
+      showToast('Account created!');
+    }
+    async function handleCustomerLogin(event) {
+      event.preventDefault();
+      const contact = document.getElementById('cl-id').value.trim().toLowerCase();
+      const pass = document.getElementById('cl-pass').value;
+      const user = getCustomers().find(c => c.contact === contact);
+      if (!user || (await sha256(user.salt + pass)) !== user.hash) { showToast('Invalid credentials.', 'error'); return; }
+      localStorage.setItem(SESSION_CUST_KEY, user.id);
+      updateAccountHeaderLabel(); renderAccountModal();
+      showToast('Welcome back!');
+    }
+    function customerLogout() { localStorage.removeItem(SESSION_CUST_KEY); updateAccountHeaderLabel(); renderAccountModal(); }
+    function renderAccountModal() {
+      const cust = getCurrentCustomer();
+      document.getElementById('account-guest-view').classList.toggle('hidden', !!cust);
+      document.getElementById('account-user-view').classList.toggle('hidden', !cust);
+      if (cust) {
+        document.getElementById('acc-user-name').textContent = cust.name;
+        document.getElementById('acc-user-contact').textContent = cust.contact;
+        const orders = storeData.orders.filter(o => o.customerId === cust.id || o.phone === cust.contact);
+        document.getElementById('acc-order-history').innerHTML = orders.length
+          ? orders.map(o => `<div class="p-3 rounded-xl border border-[#F1DFE4] bg-white"><div class="flex justify-between font-bold"><span>${o.id}</span><span>${o.total} EGP</span></div><p class="opacity-75 mt-1">${o.status}</p></div>`).join('')
+          : '<p class="opacity-65">No orders yet.</p>';
+      }
+    }
+
+    /* ==================== ADMIN AUTH & DASHBOARD ==================== */
+    function getAdminAuth() { try { return JSON.parse(localStorage.getItem(ADMIN_AUTH_KEY)); } catch (e) { return null; } }
+    function renderAdminView() {
+      const auth = getAdminAuth();
+      document.getElementById('admin-dashboard').classList.toggle('hidden', !isAdminLoggedIn);
+      document.getElementById('admin-auth-screen').classList.toggle('hidden', isAdminLoggedIn);
+      if (!isAdminLoggedIn) {
+        document.getElementById('admin-setup-form').classList.toggle('hidden', !!auth);
+        document.getElementById('admin-login-form').classList.toggle('hidden', !auth);
+        document.getElementById('admin-auth-title').textContent = auth ? 'Admin Login' : 'First-Time Admin Setup';
+      } else {
+        switchAdminTab('products');
+      }
+    }
+    async function handleAdminSetup(event) {
+      event.preventDefault();
+      const user = document.getElementById('admin-setup-user').value.trim();
+      const p1 = document.getElementById('admin-setup-pass').value;
+      const p2 = document.getElementById('admin-setup-pass2').value;
+      if (p1 !== p2) { showToast('Passwords do not match.', 'error'); return; }
+      const salt = randomSalt();
+      const hash = await sha256(salt + p1);
+      localStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({ user, salt, hash }));
+      isAdminLoggedIn = true;
+      showToast('Admin account created.');
+      renderAdminView();
+    }
+    async function handleAdminLogin(event) {
+      event.preventDefault();
+      const auth = getAdminAuth();
+      const user = document.getElementById('admin-login-user').value.trim();
+      const pass = document.getElementById('admin-login-pass').value;
+      if (!auth || user !== auth.user || (await sha256(auth.salt + pass)) !== auth.hash) {
+        showToast('Invalid admin credentials.', 'error');
+        return;
+      }
+      isAdminLoggedIn = true;
+      document.getElementById('admin-login-pass').value = '';
+      renderAdminView();
+    }
+    function adminLogout() { isAdminLoggedIn = false; renderAdminView(); }
+
+    function switchAdminTab(tab) {
+      ['products', 'orders', 'shipping', 'settings', 'backup', 'supabase'].forEach(tName => {
+        document.getElementById(`admin-tab-${tName}`).classList.toggle('hidden', tName !== tab);
+        document.getElementById(`tab-btn-${tName}`).className = `px-4 py-2 rounded-full border text-xs font-bold ${tName === tab ? 'bg-[#D96C8A] text-white border-[#D96C8A]' : 'bg-white border-[#F1DFE4] hover:border-[#EABCC9]'}`;
+      });
+      if (tab === 'products') renderAdminProducts();
+      if (tab === 'orders') renderAdminOrders();
+      if (tab === 'shipping') renderAdminShippingFees();
+      if (tab === 'settings') populateAdminSettings();
+      if (tab === 'supabase') populateSupabaseConfig();
+    }
+
+    function renderAdminShippingFees() {
+      const fees = storeData.settings.shippingFees || DEFAULT_SHIPPING_FEES;
+      document.getElementById('as-ship-free-threshold').value = Number(storeData.settings.freeShippingThreshold || 0);
+      document.getElementById('admin-shipping-grid').innerHTML = SHIPPING_ZONES.map(zone => `
+        <div class="bg-white/80 border border-[#F1DFE4] rounded-2xl p-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#D96C8A] border-b border-[#F1DFE4] pb-2">
+            ${zone.titleEn} &bull; ${zone.titleAr}
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${zone.ids.map(govId => {
+              const g = EGYPT_GEO.find(x => x.id === govId);
+              if (!g) return '';
+              const val = fees[g.id] !== undefined ? fees[g.id] : DEFAULT_SHIPPING_FEES[g.id];
+              return `
+                <div class="bg-white border border-[#F1DFE4] rounded-xl p-3 flex items-center justify-between gap-2">
+                  <div class="text-xs leading-tight">
+                    <p class="font-bold">${g.en}</p>
+                    <p class="opacity-70">${g.ar}</p>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <input type="number" min="0" data-gov-fee="${g.id}" value="${val}" class="luxury-input w-20 py-1.5 px-2 text-xs text-center font-bold" />
+                    <span class="text-[10px] font-bold opacity-70">EGP</span>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`).join('');
+    }
+    function applyBulkShippingFee() {
+      const val = document.getElementById('as-ship-bulk').value;
+      if (val === '' || Number(val) < 0) { showToast('Enter a valid fee.', 'error'); return; }
+      document.querySelectorAll('[data-gov-fee]').forEach(inp => inp.value = Number(val));
+      showToast(`Applied ${val} EGP to all 27 governorates. Click Save.`);
+    }
+    function saveAdminShippingFees(event) {
+      event.preventDefault();
+      const updated = {};
+      document.querySelectorAll('[data-gov-fee]').forEach(inp => {
+        updated[inp.getAttribute('data-gov-fee')] = Math.max(0, Number(inp.value || 0));
+      });
+      storeData.settings.shippingFees = updated;
+      storeData.settings.freeShippingThreshold = Math.max(0, Number(document.getElementById('as-ship-free-threshold').value || 0));
+      saveStore();
+      renderCheckoutSummary();
+      showToast('Shipping fees saved for all 27 governorates!');
+    }
+
+    function renderAdminProducts() {
+      document.getElementById('admin-products-list').innerHTML = storeData.products.map(p => `
+        <div class="bg-white border border-[#F1DFE4] rounded-2xl p-4 space-y-2 text-xs">
+          <div class="flex gap-3 items-center">
+            <img src="${p.image}" class="w-14 h-14 rounded-xl object-cover border border-[#EABCC9]" onerror="handleImgFallback(this, 'Gift')" />
+            <div class="flex-1">
+              <p class="font-bold text-sm">${p.name}</p>
+              <p class="opacity-70">${p.category} &bull; ${p.price} EGP</p>
+              ${p.allowUpload ? `<p class="text-[11px] font-bold text-[#D96C8A]">Max ${p.maxPhotos} photos${p.hasCoverPage ? ' + Cover Page' : ''}</p>` : ''}
+            </div>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button type="button" onclick="editAdminProduct('${p.id}')" class="px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#EABCC9] font-bold">Edit</button>
+            <button type="button" onclick="deleteAdminProduct('${p.id}')" class="px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-800 font-bold">Delete</button>
+          </div>
+        </div>`).join('');
+    }
+    function editAdminProduct(id) {
+      const p = storeData.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('ap-id').value = p.id;
+      document.getElementById('ap-name').value = p.name;
+      document.getElementById('ap-category').value = p.category;
+      document.getElementById('ap-price').value = p.price;
+      document.getElementById('ap-discount').value = p.discount || 0;
+      document.getElementById('ap-variants').value = (p.variants || []).map(v => `${v.label}:${v.price}`).join(', ');
+      document.getElementById('ap-image').value = p.image;
+      document.getElementById('ap-desc').value = p.description || '';
+      document.getElementById('ap-bestseller').checked = !!p.bestSeller;
+      document.getElementById('ap-allow-upload').checked = !!p.allowUpload;
+      document.getElementById('ap-max-photos').value = p.maxPhotos || 0;
+      document.getElementById('ap-cover-page').checked = !!p.hasCoverPage;
+    }
+    function resetAdminProductForm() {
+      document.getElementById('ap-id').value = '';
+      ['ap-name','ap-category','ap-price','ap-variants','ap-image','ap-desc'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('ap-discount').value = 0;
+      document.getElementById('ap-max-photos').value = 0;
+      ['ap-bestseller','ap-allow-upload','ap-cover-page'].forEach(id => document.getElementById(id).checked = false);
+    }
+    function saveAdminProduct(event) {
+      event.preventDefault();
+      const id = document.getElementById('ap-id').value || ('p-' + Date.now());
+      const vRaw = document.getElementById('ap-variants').value.trim();
+      const variants = vRaw ? vRaw.split(',').map(pair => {
+        const [label, price] = pair.split(':').map(s => s.trim());
+        return { label, price: Number(price || 0) };
+      }).filter(v => v.label) : [];
+      const prod = {
+        id, name: document.getElementById('ap-name').value.trim(),
+        category: document.getElementById('ap-category').value.trim(),
+        price: Number(document.getElementById('ap-price').value || 0),
+        discount: Number(document.getElementById('ap-discount').value || 0),
+        variants, image: document.getElementById('ap-image').value.trim() || 'https://placehold.co/600x600/FCEBF0/D96C8A?text=Tulips',
+        description: document.getElementById('ap-desc').value.trim(),
+        bestSeller: document.getElementById('ap-bestseller').checked,
+        allowUpload: document.getElementById('ap-allow-upload').checked,
+        maxPhotos: Number(document.getElementById('ap-max-photos').value || 0),
+        hasCoverPage: document.getElementById('ap-cover-page').checked
+      };
+      const idx = storeData.products.findIndex(x => x.id === id);
+      if (idx >= 0) storeData.products[idx] = prod; else storeData.products.push(prod);
+      saveStore(); resetAdminProductForm(); renderAdminProducts();
+      showToast('Product saved.');
+    }
+    function deleteAdminProduct(id) { storeData.products = storeData.products.filter(x => x.id !== id); saveStore(); renderAdminProducts(); }
+
+    function renderAdminOrders() {
+      const el = document.getElementById('admin-orders-list');
+      if (!storeData.orders.length) { el.innerHTML = '<p class="text-sm opacity-70">No orders yet.</p>'; return; }
+      el.innerHTML = storeData.orders.map((o, oi) => `
+        <div class="bg-white border border-[#F1DFE4] rounded-2xl p-5 space-y-4 text-xs">
+          <div class="flex flex-wrap justify-between gap-2 border-b border-[#F1DFE4] pb-3">
+            <div>
+              <p class="font-bold text-sm">${o.id} &mdash; ${o.name}</p>
+              <p class="opacity-75">${o.phone}</p>
+              <p class="opacity-75">${o.address}</p>
+            </div>
+            <div class="text-end">
+              <span class="px-3 py-1 rounded-full bg-[#FCEBF0] border border-[#EABCC9] font-bold">${o.status}</span>
+              <p class="font-bold mt-1">${o.total} EGP (Deposit: ${o.deposit} EGP)</p>
+              <p class="opacity-70 text-[11px]">Subtotal: ${o.subtotal || 0} EGP &bull; Shipping: ${o.shippingFee || 0} EGP</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            ${o.items.map(it => `
+              <div class="bg-[#FDF2F4] rounded-xl p-3 space-y-2">
+                <p class="font-bold">${it.name}${it.variant ? ` (${it.variant})` : ''}</p>
+                ${it.coverPhoto ? `<div><p class="font-bold text-[11px] mb-1">Cover Page</p><a href="${it.coverPhoto}" download="${o.id}-cover.jpg"><img src="${it.coverPhoto}" class="w-20 h-20 rounded-lg object-cover border-2 border-[#D96C8A]" /></a></div>` : ''}
+                ${it.photos && it.photos.length ? `<div><p class="font-bold text-[11px] mb-1">Inside Photos (${it.photos.length})</p><div class="flex flex-wrap gap-2">${it.photos.map((ph, pi) => `<a href="${ph}" download="${o.id}-photo-${pi+1}.jpg"><img src="${ph}" class="w-14 h-14 rounded-lg object-cover border border-[#EABCC9]" /></a>`).join('')}</div></div>` : ''}
+              </div>`).join('')}
+          </div>
+          ${o.receipt ? `<div><p class="font-bold mb-1">Payment Receipt (${o.paymentMethod})</p><img src="${o.receipt}" class="max-h-40 rounded-xl border border-[#EABCC9]" /></div>` : ''}
+          <div class="flex gap-2">
+            <button type="button" onclick="updateOrderStatus(${oi}, 'Deposit Confirmed')" class="px-4 py-1.5 rounded-full bg-green-50 border border-green-300 text-green-900 font-bold">Confirm Deposit</button>
+            <button type="button" onclick="updateOrderStatus(${oi}, 'Deposit Rejected')" class="px-4 py-1.5 rounded-full bg-red-50 border border-red-300 text-red-900 font-bold">Reject</button>
+          </div>
+        </div>`).join('');
+    }
+    function updateOrderStatus(idx, status) { storeData.orders[idx].status = status; saveStore(); renderAdminOrders(); showToast(`Order updated: ${status}`); }
+
+    function populateAdminSettings() {
+      const s = storeData.settings;
+      document.getElementById('as-hero-title').value = s.heroTitle;
+      document.getElementById('as-hero-img').value = s.heroImage;
+      document.getElementById('as-hero-sub').value = s.heroSubtitle;
+      document.getElementById('as-phone').value = s.phone;
+      document.getElementById('as-whatsapp').value = s.whatsapp;
+      document.getElementById('as-instagram').value = s.instagram;
+      document.getElementById('as-facebook').value = s.facebook;
+      document.getElementById('as-deposit').value = s.depositAmount;
+      document.getElementById('as-instapay').value = s.instapayHandle;
+      document.getElementById('as-instapay-inst').value = s.instapayInstructions;
+      document.getElementById('as-vfcash').value = s.vodafoneCashNumber;
+      document.getElementById('as-vfcash-inst').value = s.vodafoneCashInstructions;
+    }
+    function saveAdminSettings(event) {
+      event.preventDefault();
+      Object.assign(storeData.settings, {
+        heroTitle: document.getElementById('as-hero-title').value.trim(),
+        heroImage: document.getElementById('as-hero-img').value.trim(),
+        heroSubtitle: document.getElementById('as-hero-sub').value.trim(),
+        phone: document.getElementById('as-phone').value.trim(),
+        whatsapp: document.getElementById('as-whatsapp').value.trim(),
+        instagram: document.getElementById('as-instagram').value.trim(),
+        facebook: document.getElementById('as-facebook').value.trim(),
+        depositAmount: Number(document.getElementById('as-deposit').value || 0),
+        instapayHandle: document.getElementById('as-instapay').value.trim(),
+        instapayInstructions: document.getElementById('as-instapay-inst').value.trim(),
+        vodafoneCashNumber: document.getElementById('as-vfcash').value.trim(),
+        vodafoneCashInstructions: document.getElementById('as-vfcash-inst').value.trim()
+      });
+      saveStore(); showToast('Settings saved.');
+    }
+
+    /* ==================== CUSTOM FONT (Xb Niloofar) ==================== */
+    function injectCustomFont(dataUrl) {
+      let style = document.getElementById('custom-font-style');
+      if (!style) { style = document.createElement('style'); style.id = 'custom-font-style'; document.head.appendChild(style); }
+      style.textContent = `@font-face { font-family: 'Xb Niloofar'; src: url('${dataUrl}'); font-display: swap; }`;
+    }
+    function handleFontUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        localStorage.setItem(FONT_KEY, JSON.stringify({ dataUrl: e.target.result }));
+        injectCustomFont(e.target.result);
+        showToast('Xb Niloofar font applied!');
+      };
+      reader.readAsDataURL(file);
+    }
+    function clearCustomFont() {
+      localStorage.removeItem(FONT_KEY);
+      const style = document.getElementById('custom-font-style');
+      if (style) style.remove();
+      showToast('Reset to default font.');
+    }
+
+    /* ==================== JSON BACKUP ==================== */
+    function exportStoreJSON() {
+      const blob = new Blob([JSON.stringify(storeData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'tulips-for-gifts-backup.json'; a.click();
+    }
+    function importStoreJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.settings) parsed.settings = {};
+          parsed.settings.shippingFees = { ...DEFAULT_SHIPPING_FEES, ...(parsed.settings.shippingFees || {}) };
+          storeData = parsed; saveStore(); renderHome(); renderAdminProducts(); renderCheckoutSummary();
+          showToast('Backup imported successfully.');
+        } catch (err) { showToast('Invalid JSON file.', 'error'); }
+      };
+      reader.readAsText(file);
+    }
+
+    /* ==================== SUPABASE ==================== */
+    function populateSupabaseConfig() {
+      try {
+        const cfg = JSON.parse(localStorage.getItem(SUPABASE_KEY)) || {};
+        document.getElementById('sb-url').value = cfg.url || '';
+        document.getElementById('sb-key').value = cfg.key || '';
+        document.getElementById('sb-enabled').checked = !!cfg.enabled;
+      } catch (e) {}
+    }
+    function saveSupabaseConfig() {
+      localStorage.setItem(SUPABASE_KEY, JSON.stringify({
+        url: document.getElementById('sb-url').value.trim(),
+        key: document.getElementById('sb-key').value.trim(),
+        enabled: document.getElementById('sb-enabled').checked
+      }));
+      showToast('Supabase config saved.');
+    }
+    async function testSupabaseConnection() {
+      const url = document.getElementById('sb-url').value.trim();
+      const key = document.getElementById('sb-key').value.trim();
+      if (!url || !key) { showToast('Enter URL and anon key first.', 'error'); return; }
+      try {
+        const res = await fetch(`${url}/rest/v1/`, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
+        showToast(res.ok ? 'Supabase connection successful!' : 'Connection returned error.', res.ok ? 'info' : 'error');
+      } catch (e) { showToast('Could not reach Supabase URL.', 'error'); }
+    }
+    function copySupabaseSQL() {
+      const ta = document.createElement('textarea');
+      ta.value = document.getElementById('sb-sql-code').textContent;
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('SQL copied to clipboard.');
+    }
+
+    /* ==================== INIT ON DOMContentLoaded ==================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const f = JSON.parse(localStorage.getItem(FONT_KEY));
+        if (f && f.dataUrl) injectCustomFont(f.dataUrl);
+      } catch (e) {}
+      applyLanguage();
+      updateCartBadge();
+      renderCartDrawer();
+      autofillCheckoutFromCustomer();
+    });
+  </script>
+</body>
+</html>
