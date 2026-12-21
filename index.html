@@ -20,7 +20,6 @@
       --border-soft: #F1DFE4;
     }
 
-    /* English (LTR / Default) */
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       color: var(--ink);
@@ -31,7 +30,6 @@
       font-family: 'Xb Niloofar', 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
     }
 
-    /* Arabic (RTL) */
     html[dir="rtl"] body,
     html[lang="ar"] body {
       font-family: 'Cairo', 'Tajawal', sans-serif;
@@ -133,7 +131,6 @@
   <main class="flex-1">
     <!-- ==================== HOME PAGE ==================== -->
     <section id="page-home">
-      <!-- Hero Banner -->
       <div class="relative overflow-hidden border-b border-[#F1DFE4] bg-[#FDF2F4]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-6 space-y-5 text-center lg:text-start">
@@ -165,7 +162,6 @@
         </div>
       </div>
 
-      <!-- Featured Categories -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div class="text-center max-w-2xl mx-auto mb-10">
           <p data-i18n="curatedEdit" class="text-xs uppercase tracking-[0.25em] text-[#D96C8A] font-bold mb-2">Curated Edit</p>
@@ -174,7 +170,6 @@
         <div id="featured-categories-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-6"></div>
       </div>
 
-      <!-- Best Sellers -->
       <div class="bg-[#FDF2F4] border-y border-[#F1DFE4] py-14 sm:py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
@@ -191,7 +186,6 @@
         </div>
       </div>
 
-      <!-- Personalized Gifts Spotlight -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div class="rounded-3xl bg-[#FDF2F4] border border-[#EABCC9] p-6 sm:p-10 mb-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div class="space-y-2 text-center md:text-start max-w-2xl">
@@ -271,21 +265,21 @@
             <div class="space-y-3 bg-[#FDF2F4]/70 border border-[#F1DFE4] rounded-2xl p-4">
               <p data-i18n="deliveryAddress" class="text-xs font-bold">Delivery Address *</p>
               <div>
-                <label for="co-governorate" data-i18n="governorateLabel" class="block text-xs font-bold mb-1">Governorate (المحافظة) *</label>
+                <label for="co-governorate" data-i18n="governorateLabel" class="block text-xs font-bold mb-1">Governorate *</label>
                 <select id="co-governorate" required onchange="onGovernorateChange()" class="luxury-input">
                   <option value="">Select Governorate...</option>
                 </select>
                 <p id="co-gov-shipping-badge" class="text-xs font-bold mt-1.5 text-[#D96C8A]"></p>
               </div>
               <div>
-                <label for="co-city" data-i18n="cityLabel" class="block text-xs font-bold mb-1">City / Area (المدينة / المنطقة) *</label>
+                <label for="co-city" data-i18n="cityLabel" class="block text-xs font-bold mb-1">City / Area *</label>
                 <select id="co-city" required onchange="onCityChange()" class="luxury-input">
                   <option value="">Select City / Area...</option>
                 </select>
                 <input id="co-city-other" type="text" class="luxury-input mt-2 hidden" data-i18n-placeholder="cityOtherPlaceholder" placeholder="Specify City / Area..." />
               </div>
               <div>
-                <label for="co-district" data-i18n="districtLabel" class="block text-xs font-bold mb-1">District / Neighborhood (الحي / المنطقة الفرعية) *</label>
+                <label for="co-district" data-i18n="districtLabel" class="block text-xs font-bold mb-1">District / Neighborhood *</label>
                 <select id="co-district" required onchange="onDistrictChange()" class="luxury-input">
                   <option value="">Select District / Neighborhood...</option>
                 </select>
@@ -303,7 +297,6 @@
             </div>
           </div>
 
-          <!-- Payment Method -->
           <div class="bg-[#FDF2F4] border border-[#EABCC9] rounded-2xl p-5 sm:p-6 space-y-4">
             <h2 data-i18n="coStep2" class="text-xl font-bold">2. Deposit Payment Method</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -337,7 +330,6 @@
           </div>
         </div>
 
-        <!-- Order Summary -->
         <div class="lg:col-span-5">
           <div class="bg-[#FDF2F4] border border-[#F1DFE4] rounded-2xl p-5 sm:p-6 space-y-4 sticky top-24">
             <h2 data-i18n="orderSummary" class="text-xl font-bold">Order Summary</h2>
@@ -387,7 +379,6 @@
 
     <!-- ==================== ADMIN DASHBOARD PAGE ==================== -->
     <section id="page-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <!-- Admin Auth (Zero default credentials shown) -->
       <div id="admin-auth-screen" class="max-w-md mx-auto bg-[#FDF2F4] border border-[#EABCC9] rounded-3xl p-6 sm:p-8 space-y-5">
         <div class="text-center space-y-1">
           <h1 id="admin-auth-title" class="font-display text-2xl sm:text-3xl font-bold">Admin Access</h1>
@@ -430,24 +421,22 @@
         </form>
       </div>
 
-      <!-- Authenticated Dashboard -->
       <div id="admin-dashboard" class="hidden space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-4 bg-[#FDF2F4] border border-[#EABCC9] rounded-2xl p-5">
           <div>
             <h1 class="font-display text-2xl sm:text-3xl font-bold">Tulips Admin Dashboard</h1>
-            <p class="text-xs opacity-75">Manage products, orders, customer photos, shipping fees, settings &amp; cloud sync.</p>
+            <p class="text-xs opacity-75">Connected to Firebase Firestore &bull; Live sync across devices.</p>
           </div>
           <button type="button" onclick="adminLogout()" class="px-5 py-2 rounded-full bg-[#1A1A1A] text-white text-xs font-bold">Log Out</button>
         </div>
 
-        <!-- Tabs -->
+        <!-- Tabs (Supabase removed) -->
         <div class="flex flex-wrap gap-2 border-b border-[#F1DFE4] pb-3">
           <button type="button" onclick="switchAdminTab('products')" id="tab-btn-products" class="px-4 py-2 rounded-full bg-[#FCEBF0] border border-[#EABCC9] text-xs font-bold">Products</button>
           <button type="button" onclick="switchAdminTab('orders')" id="tab-btn-orders" class="px-4 py-2 rounded-full bg-white border border-[#F1DFE4] text-xs font-bold">Orders</button>
           <button type="button" onclick="switchAdminTab('shipping')" id="tab-btn-shipping" class="px-4 py-2 rounded-full bg-white border border-[#F1DFE4] text-xs font-bold">Shipping Fees</button>
           <button type="button" onclick="switchAdminTab('settings')" id="tab-btn-settings" class="px-4 py-2 rounded-full bg-white border border-[#F1DFE4] text-xs font-bold">Settings &amp; Payments</button>
           <button type="button" onclick="switchAdminTab('backup')" id="tab-btn-backup" class="px-4 py-2 rounded-full bg-white border border-[#F1DFE4] text-xs font-bold">Backup</button>
-          <button type="button" onclick="switchAdminTab('supabase')" id="tab-btn-supabase" class="px-4 py-2 rounded-full bg-white border border-[#F1DFE4] text-xs font-bold">Supabase Free Cloud</button>
         </div>
 
         <!-- Products Tab -->
@@ -534,7 +523,6 @@
             <button type="submit" class="px-6 py-2.5 rounded-full bg-[#D96C8A] text-white font-bold text-xs">Save Settings</button>
           </form>
 
-          <!-- Custom Font Uploader -->
           <div class="bg-white border border-[#EABCC9] rounded-2xl p-6 space-y-3 max-w-xl">
             <h3 class="text-base font-bold">Custom English Font Uploader (Xb Niloofar)</h3>
             <p class="text-xs opacity-75">Upload a <code>.ttf</code>, <code>.woff</code>, or <code>.woff2</code> file to override the English heading font live.</p>
@@ -557,53 +545,6 @@
             </div>
           </div>
         </div>
-
-        <!-- Supabase Free Cloud Tab -->
-        <div id="admin-tab-supabase" class="hidden space-y-5">
-          <div class="bg-[#FDF2F4] border border-[#EABCC9] rounded-2xl p-6 space-y-4">
-            <h2 class="text-lg font-bold">Supabase Free Cloud Sync</h2>
-            <p class="text-xs opacity-80">Connect your free Supabase project so products, shipping fees, settings, and orders sync across devices.</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div><label class="block text-xs font-bold mb-1">Supabase Project URL</label><input id="sb-url" type="url" class="luxury-input" placeholder="https://xxxx.supabase.co" /></div>
-              <div><label class="block text-xs font-bold mb-1">Anon / Publishable Key</label><input id="sb-key" type="text" class="luxury-input" placeholder="eyJ..." /></div>
-            </div>
-            <label class="flex items-center gap-2 text-xs font-bold">
-              <input id="sb-enabled" type="checkbox" class="accent-[#D96C8A]" /> Enable Cloud Sync with Supabase
-            </label>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="saveSupabaseConfig()" class="px-5 py-2 rounded-full bg-[#D96C8A] text-white text-xs font-bold">Save Config</button>
-              <button type="button" onclick="testSupabaseConnection()" class="px-5 py-2 rounded-full bg-white border border-[#EABCC9] text-xs font-bold">Test Connection</button>
-            </div>
-          </div>
-
-          <div class="bg-white border border-[#F1DFE4] rounded-2xl p-6 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold">SQL Schema (Run in Supabase SQL Editor)</h3>
-              <button type="button" onclick="copySupabaseSQL()" class="px-4 py-1.5 rounded-full bg-[#FDF2F4] border border-[#EABCC9] text-xs font-bold">Copy SQL</button>
-            </div>
-            <pre id="sb-sql-code" class="bg-[#FDF2F4] border border-[#F1DFE4] rounded-xl p-4 text-[11px] overflow-x-auto leading-relaxed">create table if not exists public.tulips_store (
-  id text primary key,
-  payload jsonb not null,
-  updated_at timestamp with time zone default now()
-);
-create table if not exists public.tulips_orders (
-  id text primary key,
-  customer_name text,
-  phone text,
-  status text,
-  payload jsonb not null,
-  created_at timestamp with time zone default now()
-);
-create table if not exists public.tulips_users (
-  id text primary key,
-  contact text unique not null,
-  name text,
-  salt text not null,
-  hash text not null,
-  created_at timestamp with time zone default now()
-);</pre>
-          </div>
-        </div>
       </div>
     </section>
   </main>
@@ -624,7 +565,7 @@ create table if not exists public.tulips_users (
     </div>
   </footer>
 
-  <!-- ==================== PRODUCT MODAL ==================== -->
+  <!-- PRODUCT MODAL -->
   <div id="product-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white border border-[#EABCC9] rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-7 relative">
       <button type="button" onclick="closeProductModal()" class="sticky top-0 float-end w-9 h-9 rounded-full bg-[#FDF2F4] border border-[#EABCC9] font-bold z-10">&times;</button>
@@ -645,7 +586,6 @@ create table if not exists public.tulips_users (
             <div id="pm-variants-list" class="flex flex-wrap gap-2"></div>
           </div>
 
-          <!-- Separate Cover Page Slot (1 / 1 STRICT) -->
           <div id="pm-cover-wrap" class="hidden space-y-2 pt-2 border-t border-[#F1DFE4]">
             <div class="flex items-center justify-between">
               <label data-i18n="coverPagePhoto" class="text-xs font-bold">Cover Page Photo</label>
@@ -658,7 +598,6 @@ create table if not exists public.tulips_users (
             <div id="pm-cover-preview" class="flex gap-2 flex-wrap"></div>
           </div>
 
-          <!-- Inside Photos / General Photo Slot (STRICT LIMIT) -->
           <div id="pm-photos-wrap" class="hidden space-y-2 pt-2 border-t border-[#F1DFE4]">
             <div class="flex items-center justify-between">
               <label id="pm-photos-label" class="text-xs font-bold">Upload Your Photos</label>
@@ -689,7 +628,7 @@ create table if not exists public.tulips_users (
     </div>
   </div>
 
-  <!-- ==================== CUSTOMER ACCOUNT MODAL ==================== -->
+  <!-- CUSTOMER ACCOUNT MODAL -->
   <div id="account-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
     <div class="bg-white border border-[#EABCC9] rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 relative space-y-4">
       <button type="button" onclick="closeAccountModal()" class="absolute top-4 end-4 w-8 h-8 rounded-full bg-[#FDF2F4] border border-[#EABCC9] font-bold">&times;</button>
@@ -727,7 +666,7 @@ create table if not exists public.tulips_users (
     </div>
   </div>
 
-  <!-- ==================== CART DRAWER ==================== -->
+  <!-- CART DRAWER -->
   <div id="cart-drawer" class="hidden fixed inset-0 z-50 bg-black/45 flex justify-end">
     <div class="w-full max-w-md bg-white h-full flex flex-col border-s border-[#F1DFE4]">
       <div class="p-5 border-b border-[#F1DFE4] flex items-center justify-between bg-[#FDF2F4]">
@@ -749,14 +688,12 @@ create table if not exists public.tulips_users (
   </div>
 
   <script>
-    /* ==================== KEYS & FALLBACK HELPER ==================== */
     const STORE_KEY = 'tulips_for_gifts_store_v9';
     const CART_KEY = 'tulips_for_gifts_cart_v9';
     const FONT_KEY = 'tulips_for_gifts_font_v1';
     const ADMIN_AUTH_KEY = 'tulips_for_gifts_admin_auth_v2';
     const CUSTOMERS_KEY = 'tulips_for_gifts_customers_v2';
     const SESSION_CUST_KEY = 'tulips_for_gifts_session_cust_v2';
-    const SUPABASE_KEY = 'tulips_for_gifts_supabase_v2';
     const LANG_KEY = 'tulips_for_gifts_lang_v1';
 
     function handleImgFallback(img, label) {
@@ -765,7 +702,6 @@ create table if not exists public.tulips_users (
       img.src = 'https://placehold.co/800x600/FCEBF0/D96C8A?text=' + encodeURIComponent(label || 'Tulips for Gifts');
     }
 
-    /* ==================== I18N ==================== */
     const I18N = {
       en: {
         navHome: 'Home', navShop: 'Shop', navShopAll: 'Shop All Gifts', navPersonalized: 'Personalized',
@@ -885,14 +821,12 @@ create table if not exists public.tulips_users (
       return typeof val === 'function' ? val(...args) : val;
     }
 
-    /* ==================== CATEGORY IMAGES ==================== */
     const CATEGORY_IMAGES = {
       'Personalized Gifts': 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80',
       'Luxury Boxes': 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80',
       'Gift Hampers': 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80'
     };
 
-    /* ==================== EGYPT 27 GOVERNORATES, CITIES & DISTRICTS ==================== */
     const EGYPT_GEO = [
       { id: 'cairo', en: 'Cairo', ar: 'القاهرة', cities: [
         { id: 'cairo-city', en: 'Cairo', ar: 'مدينة القاهرة', districts: [
@@ -1010,7 +944,6 @@ create table if not exists public.tulips_users (
       ]}
     ];
 
-    /* ==================== EXACT REGIONAL SHIPPING FEES (ALL 27) ==================== */
     const DEFAULT_SHIPPING_FEES = {
       cairo: 75, giza: 75, qaliubiya: 75,
       alexandria: 80,
@@ -1031,7 +964,6 @@ create table if not exists public.tulips_users (
       { titleEn: 'Remote Areas (120 EGP)', titleAr: 'المناطق النائية (120 جنيه)', ids: ['red-sea', 'new-valley', 'matrouh', 'north-sinai', 'south-sinai'] }
     ];
 
-    /* ==================== DEFAULT STORE ==================== */
     const DEFAULT_STORE = {
       settings: {
         heroTitle: 'Tulips for Gifts',
@@ -1134,11 +1066,21 @@ create table if not exists public.tulips_users (
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_STORE));
     }
-    function saveStore() { localStorage.setItem(STORE_KEY, JSON.stringify(storeData)); }
+
+    function saveStoreLocalOnly() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(storeData));
+    }
+
+    function saveStore() {
+      saveStoreLocalOnly();
+      if (typeof window.__firebaseSyncSave === 'function') {
+        window.__firebaseSyncSave();
+      }
+    }
+
     function loadCart() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; } }
     function saveCart() { localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCartBadge(); }
 
-    /* ==================== LANGUAGE ==================== */
     function applyLanguage() {
       document.documentElement.lang = currentLang;
       document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
@@ -1173,7 +1115,6 @@ create table if not exists public.tulips_users (
       applyLanguage();
     }
 
-    /* ==================== CASCADING EGYPT DROPDOWNS ==================== */
     function populateGovernorateDropdown() {
       const govSel = document.getElementById('co-governorate');
       if (!govSel) return;
@@ -1241,7 +1182,6 @@ create table if not exists public.tulips_users (
       distOther.required = isOther;
     }
 
-    /* ==================== CRYPTO & TOAST ==================== */
     async function sha256(str) {
       const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
@@ -1259,7 +1199,6 @@ create table if not exists public.tulips_users (
       setTimeout(() => el.remove(), 3600);
     }
 
-    /* ==================== NAVIGATION ==================== */
     function showPage(page) {
       ['home', 'shop', 'checkout', 'contact', 'admin'].forEach(p => {
         const el = document.getElementById(`page-${p}`);
@@ -1274,7 +1213,6 @@ create table if not exists public.tulips_users (
     }
     function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
 
-    /* ==================== IMAGE COMPRESSION ==================== */
     function compressImageFile(file, maxW = 540, quality = 0.68) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -1295,7 +1233,6 @@ create table if not exists public.tulips_users (
       });
     }
 
-    /* ==================== RENDER HOME / SHOP / CONTACT ==================== */
     function renderHome() {
       const s = storeData.settings;
       document.getElementById('hero-title').textContent = s.heroTitle;
@@ -1385,7 +1322,6 @@ create table if not exists public.tulips_users (
       document.getElementById('contact-facebook').href = s.facebook || '#';
     }
 
-    /* ==================== PRODUCT MODAL & STRICT PHOTO LIMITS ==================== */
     function openProductModal(id) {
       const p = storeData.products.find(x => x.id === id);
       if (!p) return;
@@ -1441,7 +1377,6 @@ create table if not exists public.tulips_users (
       renderModalVariants();
     }
 
-    // Strict Cover Page (1 / 1)
     async function handleModalCoverSelect(event) {
       if (modalCoverPhoto) { showToast(t('coverFullToast'), 'error'); event.target.value = ''; return; }
       const files = Array.from(event.target.files || []).filter(f => f.type.startsWith('image/'));
@@ -1470,7 +1405,6 @@ create table if not exists public.tulips_users (
         </div>` : '';
     }
 
-    // Strict Inside / Album Photos (19 / 19 or 16 / 16)
     async function processUploadedPhotos(files) {
       const imageFiles = Array.from(files || []).filter(f => f.type.startsWith('image/'));
       if (!imageFiles.length) return;
@@ -1516,7 +1450,6 @@ create table if not exists public.tulips_users (
         </div>`).join('');
     }
 
-    /* ==================== CART & CHECKOUT ==================== */
     function quickAddToCart(id) {
       const p = storeData.products.find(x => x.id === id);
       if (!p) return;
@@ -1710,7 +1643,6 @@ create table if not exists public.tulips_users (
         <p><strong>${t('requiredDeposit')}:</strong> ${order.deposit.toLocaleString()} EGP</p>`;
     }
 
-    /* ==================== CUSTOMER ACCOUNTS ==================== */
     function getCustomers() { try { return JSON.parse(localStorage.getItem(CUSTOMERS_KEY)) || []; } catch (e) { return []; } }
     function saveCustomers(list) { localStorage.setItem(CUSTOMERS_KEY, JSON.stringify(list)); }
     function getCurrentCustomer() {
@@ -1777,7 +1709,6 @@ create table if not exists public.tulips_users (
       }
     }
 
-    /* ==================== ADMIN AUTH & DASHBOARD ==================== */
     function getAdminAuth() { try { return JSON.parse(localStorage.getItem(ADMIN_AUTH_KEY)); } catch (e) { return null; } }
     function renderAdminView() {
       const auth = getAdminAuth();
@@ -1820,7 +1751,7 @@ create table if not exists public.tulips_users (
     function adminLogout() { isAdminLoggedIn = false; renderAdminView(); }
 
     function switchAdminTab(tab) {
-      ['products', 'orders', 'shipping', 'settings', 'backup', 'supabase'].forEach(tName => {
+      ['products', 'orders', 'shipping', 'settings', 'backup'].forEach(tName => {
         document.getElementById(`admin-tab-${tName}`).classList.toggle('hidden', tName !== tab);
         document.getElementById(`tab-btn-${tName}`).className = `px-4 py-2 rounded-full border text-xs font-bold ${tName === tab ? 'bg-[#D96C8A] text-white border-[#D96C8A]' : 'bg-white border-[#F1DFE4] hover:border-[#EABCC9]'}`;
       });
@@ -1828,7 +1759,6 @@ create table if not exists public.tulips_users (
       if (tab === 'orders') renderAdminOrders();
       if (tab === 'shipping') renderAdminShippingFees();
       if (tab === 'settings') populateAdminSettings();
-      if (tab === 'supabase') populateSupabaseConfig();
     }
 
     function renderAdminShippingFees() {
@@ -1875,7 +1805,7 @@ create table if not exists public.tulips_users (
       storeData.settings.freeShippingThreshold = Math.max(0, Number(document.getElementById('as-ship-free-threshold').value || 0));
       saveStore();
       renderCheckoutSummary();
-      showToast('Shipping fees saved for all 27 governorates!');
+      showToast('Shipping fees saved & synced to Firebase!');
     }
 
     function renderAdminProducts() {
@@ -1941,7 +1871,7 @@ create table if not exists public.tulips_users (
       const idx = storeData.products.findIndex(x => x.id === id);
       if (idx >= 0) storeData.products[idx] = prod; else storeData.products.push(prod);
       saveStore(); resetAdminProductForm(); renderAdminProducts();
-      showToast('Product saved.');
+      showToast('Product saved & synced to Firebase.');
     }
     function deleteAdminProduct(id) { storeData.products = storeData.products.filter(x => x.id !== id); saveStore(); renderAdminProducts(); }
 
@@ -2010,10 +1940,9 @@ create table if not exists public.tulips_users (
         vodafoneCashNumber: document.getElementById('as-vfcash').value.trim(),
         vodafoneCashInstructions: document.getElementById('as-vfcash-inst').value.trim()
       });
-      saveStore(); showToast('Settings saved.');
+      saveStore(); showToast('Settings saved & synced to Firebase.');
     }
 
-    /* ==================== CUSTOM FONT (Xb Niloofar) ==================== */
     function injectCustomFont(dataUrl) {
       let style = document.getElementById('custom-font-style');
       if (!style) { style = document.createElement('style'); style.id = 'custom-font-style'; document.head.appendChild(style); }
@@ -2037,7 +1966,6 @@ create table if not exists public.tulips_users (
       showToast('Reset to default font.');
     }
 
-    /* ==================== JSON BACKUP ==================== */
     function exportStoreJSON() {
       const blob = new Blob([JSON.stringify(storeData, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -2053,46 +1981,12 @@ create table if not exists public.tulips_users (
           if (!parsed.settings) parsed.settings = {};
           parsed.settings.shippingFees = { ...DEFAULT_SHIPPING_FEES, ...(parsed.settings.shippingFees || {}) };
           storeData = parsed; saveStore(); renderHome(); renderAdminProducts(); renderCheckoutSummary();
-          showToast('Backup imported successfully.');
+          showToast('Backup imported & synced.');
         } catch (err) { showToast('Invalid JSON file.', 'error'); }
       };
       reader.readAsText(file);
     }
 
-    /* ==================== SUPABASE ==================== */
-    function populateSupabaseConfig() {
-      try {
-        const cfg = JSON.parse(localStorage.getItem(SUPABASE_KEY)) || {};
-        document.getElementById('sb-url').value = cfg.url || '';
-        document.getElementById('sb-key').value = cfg.key || '';
-        document.getElementById('sb-enabled').checked = !!cfg.enabled;
-      } catch (e) {}
-    }
-    function saveSupabaseConfig() {
-      localStorage.setItem(SUPABASE_KEY, JSON.stringify({
-        url: document.getElementById('sb-url').value.trim(),
-        key: document.getElementById('sb-key').value.trim(),
-        enabled: document.getElementById('sb-enabled').checked
-      }));
-      showToast('Supabase config saved.');
-    }
-    async function testSupabaseConnection() {
-      const url = document.getElementById('sb-url').value.trim();
-      const key = document.getElementById('sb-key').value.trim();
-      if (!url || !key) { showToast('Enter URL and anon key first.', 'error'); return; }
-      try {
-        const res = await fetch(`${url}/rest/v1/`, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
-        showToast(res.ok ? 'Supabase connection successful!' : 'Connection returned error.', res.ok ? 'info' : 'error');
-      } catch (e) { showToast('Could not reach Supabase URL.', 'error'); }
-    }
-    function copySupabaseSQL() {
-      const ta = document.createElement('textarea');
-      ta.value = document.getElementById('sb-sql-code').textContent;
-      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-      showToast('SQL copied to clipboard.');
-    }
-
-    /* ==================== INIT ON DOMContentLoaded ==================== */
     document.addEventListener('DOMContentLoaded', () => {
       try {
         const f = JSON.parse(localStorage.getItem(FONT_KEY));
@@ -2105,6 +1999,7 @@ create table if not exists public.tulips_users (
     });
   </script>
 
+  <!-- Firebase Firestore Live Sync -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
@@ -2127,27 +2022,22 @@ create table if not exists public.tulips_users (
     };
 
     const app = initializeApp(firebaseConfig);
-    getAnalytics(app);
+    try { getAnalytics(app); } catch (e) {}
     const db = getFirestore(app);
     const storeDocRef = doc(db, "tulips_data", "main_store");
 
-    const originalSaveStore = window.saveStore;
-    window.saveStore = function () {
-      try {
-        originalSaveStore();
-      } catch (e) {}
-
+    window.__firebaseSyncSave = function () {
       setDoc(storeDocRef, {
         settings: storeData.settings,
         products: storeData.products,
         orders: storeData.orders,
         updatedAt: new Date().toISOString()
-      }).then(() => {
+      }, { merge: true }).then(() => {
         console.log("Synced to Firebase successfully");
       }).catch((err) => {
         console.error("Firebase save error:", err);
         if (typeof showToast === "function") {
-          showToast("خطأ في الحفظ على Firebase: تأكدي من تفعيل Firestore", "error");
+          showToast("خطأ في الحفظ على Firebase: تأكدي من تفعيل Firestore و Rules", "error");
         }
       });
     };
@@ -2183,7 +2073,7 @@ create table if not exists public.tulips_users (
         if (Array.isArray(remote.products)) storeData.products = remote.products;
         if (Array.isArray(remote.orders)) storeData.orders = remote.orders;
 
-        localStorage.setItem(STORE_KEY, JSON.stringify(storeData));
+        if (typeof saveStoreLocalOnly === "function") saveStoreLocalOnly();
 
         if (typeof renderHome === "function") renderHome();
         if (typeof renderShopProducts === "function") renderShopProducts();
