@@ -339,7 +339,7 @@
               <div class="flex justify-between"><span id="co-shipping-label" data-i18n="shippingFeeLabel">Shipping Fee</span><span id="co-shipping" class="font-semibold">Select governorate</span></div>
               <div class="flex justify-between text-base font-bold pt-2 border-t border-[#F1DFE4]"><span data-i18n="total">Total</span><span id="co-total">0 EGP</span></div>
               <div class="flex justify-between text-base font-bold bg-white border border-[#EABCC9] rounded-xl p-3 text-[#D96C8A]">
-                <span data-i18n="requiredDeposit">Required Deposit Now</span>
+                <span data-i18n="requiredDeposit">Required Deposit Now (50%)</span>
                 <span id="co-deposit">0 EGP</span>
               </div>
               <div class="flex justify-between opacity-80"><span data-i18n="remainingBalance">Remaining Balance on Delivery</span><span id="co-remaining">0 EGP</span></div>
@@ -430,7 +430,6 @@
           <button type="button" onclick="adminLogout()" class="px-5 py-2 rounded-full bg-[#1A1A1A] text-white text-xs font-bold">Log Out</button>
         </div>
 
-        <!-- Tabs (Supabase removed) -->
         <div class="flex flex-wrap gap-2 border-b border-[#F1DFE4] pb-3">
           <button type="button" onclick="switchAdminTab('products')" id="tab-btn-products" class="px-4 py-2 rounded-full bg-[#FCEBF0] border border-[#EABCC9] text-xs font-bold">Products</button>
           <button type="button" onclick="switchAdminTab('orders')" id="tab-btn-orders" class="px-4 py-2 rounded-full bg-white border border-[#F1DFE4] text-xs font-bold">Orders</button>
@@ -514,7 +513,7 @@
               <div><label class="block text-xs font-bold mb-1">WhatsApp Link</label><input id="as-whatsapp" type="text" class="luxury-input" /></div>
               <div><label class="block text-xs font-bold mb-1">Instagram Link</label><input id="as-instagram" type="text" class="luxury-input" /></div>
               <div><label class="block text-xs font-bold mb-1">Facebook Link</label><input id="as-facebook" type="text" class="luxury-input" /></div>
-              <div><label class="block text-xs font-bold mb-1">Required Deposit (EGP)</label><input id="as-deposit" type="number" min="0" class="luxury-input" /></div>
+              <div><label class="block text-xs font-bold mb-1">Deposit Mode (Fixed 50% of Total)</label><input id="as-deposit" type="number" min="0" class="luxury-input" disabled /></div>
               <div><label class="block text-xs font-bold mb-1">InstaPay Handle / Link</label><input id="as-instapay" type="text" class="luxury-input" /></div>
               <div class="sm:col-span-2"><label class="block text-xs font-bold mb-1">InstaPay Instructions</label><textarea id="as-instapay-inst" rows="2" class="luxury-input"></textarea></div>
               <div><label class="block text-xs font-bold mb-1">Vodafone Cash Number</label><input id="as-vfcash" type="text" class="luxury-input" /></div>
@@ -729,7 +728,7 @@
         orderNotes: 'Order Notes / Gift Card Message', notesPlaceholder: 'Delivery time preference or note...',
         coStep2: '2. Deposit Payment Method', copyBtn: 'Copy', uploadReceipt: 'Upload Payment Receipt Screenshot *',
         orderSummary: 'Order Summary', subtotal: 'Subtotal', total: 'Total',
-        requiredDeposit: 'Required Deposit Now', remainingBalance: 'Remaining Balance on Delivery',
+        requiredDeposit: 'Required Deposit Now (50%)', remainingBalance: 'Remaining Balance on Delivery',
         submitOrderBtn: 'Submit Order & Receipt', boutiqueConcierge: 'Boutique Concierge',
         shippingFeeLabel: 'Shipping Fee', selectGovToCalc: 'Select governorate to calculate',
         freeShippingBadge: 'Free Shipping',
@@ -784,7 +783,7 @@
         orderNotes: 'ملاحظات الطلب / رسالة البطاقة', notesPlaceholder: 'موعد التوصيل المفضل أو ملاحظة...',
         coStep2: '2. طريقة دفع العربون', copyBtn: 'نسخ', uploadReceipt: 'رفع صورة إيصال التحويل *',
         orderSummary: 'ملخص الطلب', subtotal: 'المجموع الفرعي', total: 'الإجمالي',
-        requiredDeposit: 'العربون المطلوب الآن', remainingBalance: 'المبلغ المتبقي عند الاستلام',
+        requiredDeposit: 'العربون المطلوب الآن (50%)', remainingBalance: 'المبلغ المتبقي عند الاستلام',
         submitOrderBtn: 'إرسال الطلب والإيصال', boutiqueConcierge: 'خدمة العملاء',
         shippingFeeLabel: 'سعر الشحن', selectGovToCalc: 'اختر المحافظة لحساب الشحن',
         freeShippingBadge: 'شحن مجاني',
@@ -977,9 +976,9 @@
         freeShippingThreshold: 0,
         shippingFees: { ...DEFAULT_SHIPPING_FEES },
         instapayHandle: 'tulipsforgifts@instapay',
-        instapayInstructions: '1. Open InstaPay app.\n2. Send the deposit amount to the handle above.\n3. Upload a screenshot of the confirmation below.',
+        instapayInstructions: '1. Open InstaPay app.\n2. Send the deposit amount (50% of total) to the handle above.\n3. Upload a screenshot of the confirmation below.',
         vodafoneCashNumber: '01000000000',
-        vodafoneCashInstructions: '1. Dial *9*7*Number*Amount# or use Ana Vodafone.\n2. Transfer the required deposit.\n3. Upload a screenshot of the receipt below.'
+        vodafoneCashInstructions: '1. Dial *9*7*Number*Amount# or use Ana Vodafone.\n2. Transfer the required deposit (50% of total).\n3. Upload a screenshot of the receipt below.'
       },
       products: [
         {
@@ -1534,7 +1533,7 @@
       const govObj = EGYPT_GEO.find(g => g.id === govId);
       const shippingFee = getShippingFeeForGov(govId, subtotal);
       const grandTotal = subtotal + (shippingFee !== null ? shippingFee : 0);
-      const deposit = Math.min(grandTotal, Number(storeData.settings.depositAmount || 0));
+      const deposit = Math.min(grandTotal, Math.round(grandTotal * 0.5));
       const remaining = Math.max(0, grandTotal - deposit);
 
       document.getElementById('checkout-items').innerHTML = cart.map(item => `
@@ -1601,7 +1600,7 @@
       const govObj = EGYPT_GEO.find(g => g.id === govId);
       const shippingFee = getShippingFeeForGov(govId, subtotal) || 0;
       const grandTotal = subtotal + shippingFee;
-      const deposit = Math.min(grandTotal, Number(storeData.settings.depositAmount || 0));
+      const deposit = Math.min(grandTotal, Math.round(grandTotal * 0.5));
       const orderId = 'TLP-' + Math.floor(100000 + Math.random() * 900000);
       const cust = getCurrentCustomer();
 
@@ -1918,7 +1917,7 @@
       document.getElementById('as-whatsapp').value = s.whatsapp;
       document.getElementById('as-instagram').value = s.instagram;
       document.getElementById('as-facebook').value = s.facebook;
-      document.getElementById('as-deposit').value = s.depositAmount;
+      document.getElementById('as-deposit').value = 50;
       document.getElementById('as-instapay').value = s.instapayHandle;
       document.getElementById('as-instapay-inst').value = s.instapayInstructions;
       document.getElementById('as-vfcash').value = s.vodafoneCashNumber;
@@ -1934,7 +1933,6 @@
         whatsapp: document.getElementById('as-whatsapp').value.trim(),
         instagram: document.getElementById('as-instagram').value.trim(),
         facebook: document.getElementById('as-facebook').value.trim(),
-        depositAmount: Number(document.getElementById('as-deposit').value || 0),
         instapayHandle: document.getElementById('as-instapay').value.trim(),
         instapayInstructions: document.getElementById('as-instapay-inst').value.trim(),
         vodafoneCashNumber: document.getElementById('as-vfcash').value.trim(),
