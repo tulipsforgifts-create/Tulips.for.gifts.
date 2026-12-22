@@ -930,6 +930,7 @@
           if (!parsed.settings) parsed.settings = {};
           parsed.settings.shippingFees = { ...DEFAULT_SHIPPING_FEES, ...(parsed.settings.shippingFees || {}) };
           if (parsed.settings.freeShippingThreshold === undefined) parsed.settings.freeShippingThreshold = 0;
+          if (!Array.isArray(parsed.orders)) parsed.orders = [];
           return parsed;
         }
       } catch (e) {}
@@ -938,7 +939,13 @@
 
     function saveStoreLocalOnly() {
       try {
-        localStorage.setItem(STORE_KEY, JSON.stringify(storeData));
+        // Save settings & products without overflowing mobile localStorage with heavy order images
+        const lightStore = {
+          settings: storeData.settings,
+          products: storeData.products,
+          orders: []
+        };
+        localStorage.setItem(STORE_KEY, JSON.stringify(lightStore));
       } catch (e) {
         console.warn('localStorage full on mobile, skipping local cache:', e);
       }
@@ -1064,7 +1071,7 @@
     }
     function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
 
-    function compressImageFile(file, maxW = 480, quality = 0.58) {
+    function compressImageFile(file, maxW = 420, quality = 0.5) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -1495,14 +1502,14 @@
     async function handleReceiptUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
-      receiptDataUrl = await compressImageFile(file, 700, 0.72);
+      receiptDataUrl = await compressImageFile(file, 650, 0.65);
       if (receiptDataUrl) {
         document.getElementById('co-receipt-img').src = receiptDataUrl;
         document.getElementById('co-receipt-preview').classList.remove('hidden');
       }
     }
 
-    function submitOrder(event) {
+    async function submitOrder(event) {
       event.preventDefault();
       try {
         if (!cart.length) { showToast(t('emptyBag'), 'error'); return; }
@@ -1535,7 +1542,11 @@
         };
         if (!Array.isArray(storeData.orders)) storeData.orders = [];
         storeData.orders.unshift(order);
-        saveStore();
+
+        if (typeof window.__firebaseSaveOrder === 'function') {
+          await window.__firebaseSaveOrder(order);
+        }
+
         cart = [];
         saveCart();
         receiptDataUrl = '';
@@ -1652,7 +1663,7 @@
     async function handleAdminProductImageUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
-      const compressed = await compressImageFile(file, 900, 0.78);
+      const compressed = await compressImageFile(file, 720, 0.72);
       if (compressed) {
         document.getElementById('ap-image').value = compressed;
         showToast('Product image uploaded!');
@@ -1800,7 +1811,14 @@
           </div>
         </div>`).join('');
     }
-    function updateOrderStatus(idx, status) { storeData.orders[idx].status = status; saveStore(); renderAdminOrders(); showToast(`Order updated: ${status}`); }
+    function updateOrderStatus(idx, status) {
+      const order = storeData.orders[idx];
+      if (!order) return;
+      order.status = status;
+      if (typeof window.__firebaseSaveOrder === 'function') window.__firebaseSaveOrder(order);
+      renderAdminOrders();
+      showToast(`Order updated: ${status}`);
+    }
     function deleteAdminOrder(idx) {
       const order = storeData.orders[idx];
       if (!order) return;
@@ -1809,7 +1827,7 @@
         : `Are you sure you want to permanently delete order ${order.id} from history & Firebase?`;
       if (!confirm(msg)) return;
       storeData.orders.splice(idx, 1);
-      saveStore();
+      if (typeof window.__firebaseDeleteOrder === 'function') window.__firebaseDeleteOrder(order.id);
       renderAdminOrders();
       showToast(currentLang === 'ar' ? `تم حذف الطلب ${order.id}` : `Order ${order.id} deleted.`);
     }
@@ -1857,7 +1875,12 @@
           const parsed = JSON.parse(e.target.result);
           if (!parsed.settings) parsed.settings = {};
           parsed.settings.shippingFees = { ...DEFAULT_SHIPPING_FEES, ...(parsed.settings.shippingFees || {}) };
-          storeData = parsed; saveStore(); renderHome(); renderAdminProducts(); renderCheckoutSummary(); showToast('Backup imported & synced.');
+          storeData = parsed;
+          saveStore();
+          if (Array.isArray(parsed.orders) && typeof window.__firebaseSaveOrder === 'function') {
+            parsed.orders.forEach(o => window.__firebaseSaveOrder(o));
+          }
+          renderHome(); renderAdminProducts(); renderCheckoutSummary(); showToast('Backup imported & synced.');
         } catch (err) { showToast('Invalid JSON file.', 'error'); }
       };
       reader.readAsText(file);
@@ -1872,7 +1895,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-    import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, getDoc, onSnapshot, collection, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDZfblAAW1wqlLxit3l1ajxuCjAkYQsJYE",
@@ -1887,17 +1910,38 @@
     try { getAnalytics(app); } catch (e) {}
     const db = getFirestore(app);
     const storeDocRef = doc(db, "tulips_data", "main_store");
+    const ordersColRef = collection(db, "tulips_orders");
 
+    // Store ONLY settings & products in main_store so it never hits Firestore's 1MB doc limit
     window.__firebaseSyncSave = function () {
-      setDoc(storeDocRef, { settings: storeData.settings, products: storeData.products, orders: storeData.orders, updatedAt: new Date().toISOString() }, { merge: true })
+      setDoc(storeDocRef, { settings: storeData.settings, products: storeData.products, updatedAt: new Date().toISOString() }, { merge: true })
         .catch((err) => console.error("Firebase save error:", err));
+    };
+
+    // Store EACH order as its own document in tulips_orders for maximum free storage capacity
+    window.__firebaseSaveOrder = async function (order) {
+      if (!order || !order.id) return;
+      try {
+        await setDoc(doc(ordersColRef, order.id), order, { merge: true });
+      } catch (err) {
+        console.error("Firebase order save error:", err);
+      }
+    };
+
+    window.__firebaseDeleteOrder = async function (orderId) {
+      if (!orderId) return;
+      try {
+        await deleteDoc(doc(ordersColRef, orderId));
+      } catch (err) {
+        console.error("Firebase order delete error:", err);
+      }
     };
 
     async function initFirebaseSync() {
       try {
         const snap = await getDoc(storeDocRef);
         if (!snap.exists()) {
-          await setDoc(storeDocRef, { settings: storeData.settings, products: storeData.products, orders: storeData.orders, updatedAt: new Date().toISOString() });
+          await setDoc(storeDocRef, { settings: storeData.settings, products: storeData.products, updatedAt: new Date().toISOString() });
         }
       } catch (err) { console.error("Firebase init error:", err); }
 
@@ -1906,12 +1950,19 @@
         const remote = snapshot.data();
         if (remote.settings) storeData.settings = { ...storeData.settings, ...remote.settings, shippingFees: { ...DEFAULT_SHIPPING_FEES, ...(remote.settings.shippingFees || {}) } };
         if (Array.isArray(remote.products)) storeData.products = remote.products;
-        if (Array.isArray(remote.orders)) storeData.orders = remote.orders;
         if (typeof saveStoreLocalOnly === "function") saveStoreLocalOnly();
         if (typeof renderHome === "function") renderHome();
         if (typeof renderShopProducts === "function") renderShopProducts();
         if (typeof renderContact === "function") renderContact();
         if (typeof renderCheckoutSummary === "function") renderCheckoutSummary();
+      });
+
+      // Live sync orders from tulips_orders collection
+      onSnapshot(ordersColRef, (snapshot) => {
+        const loadedOrders = [];
+        snapshot.forEach(d => loadedOrders.push(d.data()));
+        loadedOrders.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        storeData.orders = loadedOrders;
         const ordersTab = document.getElementById("admin-tab-orders");
         if (isAdminLoggedIn && ordersTab && !ordersTab.classList.contains("hidden") && typeof renderAdminOrders === "function") {
           renderAdminOrders();
