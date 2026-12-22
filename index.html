@@ -26,7 +26,6 @@
     .font-display {
       font-family: 'Xb Niloofar', 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
     }
-    /* Arabic: unified natural font (Cairo) & disable letter-spacing so letters stay connected */
     html[dir="rtl"] body, html[lang="ar"] body {
       font-family: 'Cairo', 'Tajawal', sans-serif;
     }
@@ -648,7 +647,6 @@
       'Small': 'صغير'
     };
 
-    /* Auto-translation fallback for default product descriptions (covers older Firebase/localStorage records) */
     const PRODUCT_DESC_AR_BY_ID = {
       'p-memories-book': 'كتاب ذكريات مميز مع صورة غلاف (1) بالإضافة إلى 19 صورة داخلية.',
       'p-magazine': 'مجلة هدايا مصممة خصيصاً، متوفرة بمقاسي ميني وبيج.',
@@ -937,10 +935,32 @@
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_STORE));
     }
-    function saveStoreLocalOnly() { localStorage.setItem(STORE_KEY, JSON.stringify(storeData)); }
-    function saveStore() { saveStoreLocalOnly(); if (typeof window.__firebaseSyncSave === 'function') window.__firebaseSyncSave(); }
-    function loadCart() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; } }
-    function saveCart() { localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCartBadge(); }
+
+    function saveStoreLocalOnly() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(storeData));
+      } catch (e) {
+        console.warn('localStorage full on mobile, skipping local cache:', e);
+      }
+    }
+
+    function saveStore() {
+      saveStoreLocalOnly();
+      if (typeof window.__firebaseSyncSave === 'function') window.__firebaseSyncSave();
+    }
+
+    function loadCart() {
+      try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      } catch (e) {
+        console.warn('Cart too large for localStorage, keeping in memory:', e);
+      }
+      updateCartBadge();
+    }
 
     function applyLanguage() {
       document.documentElement.lang = currentLang;
@@ -1044,7 +1064,7 @@
     }
     function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
 
-    function compressImageFile(file, maxW = 540, quality = 0.68) {
+    function compressImageFile(file, maxW = 480, quality = 0.58) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -1484,51 +1504,61 @@
 
     function submitOrder(event) {
       event.preventDefault();
-      if (!cart.length) { showToast(t('emptyBag'), 'error'); return; }
-      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const govId = document.getElementById('co-governorate').value;
-      const govObj = EGYPT_GEO.find(g => g.id === govId);
-      const shippingFee = getShippingFeeForGov(govId, subtotal) || 0;
-      const grandTotal = subtotal + shippingFee;
-      const deposit = Math.min(grandTotal, Math.round(grandTotal * 0.5));
-      const orderId = 'TLP-' + Math.floor(100000 + Math.random() * 900000);
-      const cust = getCurrentCustomer();
-      const governorate = govObj ? `${govObj.en} (${govObj.ar})` : '';
-      const cityVal = document.getElementById('co-city').value;
-      const cityObj = govObj ? govObj.cities.find(c => c.id === cityVal) : null;
-      const city = cityVal === '__other__' ? document.getElementById('co-city-other').value.trim() : (cityObj ? `${cityObj.en} (${cityObj.ar})` : cityVal);
-      const distVal = document.getElementById('co-district').value;
-      const district = distVal === '__other__' ? document.getElementById('co-district-other').value.trim() : distVal;
-      const streetBuilding = document.getElementById('co-street').value.trim();
-      const order = {
-        id: orderId, date: new Date().toISOString(), customerId: cust ? cust.id : null,
-        name: document.getElementById('co-name').value.trim(),
-        phone: document.getElementById('co-phone').value.trim(),
-        governorate, city, district, streetBuilding,
-        address: `${governorate} - ${city} - ${district} - ${streetBuilding}`,
-        notes: document.getElementById('co-notes').value.trim(),
-        paymentMethod: document.querySelector('input[name="paymentMethod"]:checked').value,
-        receipt: receiptDataUrl, items: JSON.parse(JSON.stringify(cart)),
-        subtotal, shippingFee, total: grandTotal, deposit,
-        status: 'Pending Deposit Verification'
-      };
-      storeData.orders.unshift(order); saveStore(); cart = []; saveCart(); receiptDataUrl = '';
-      document.getElementById('checkout-form').classList.add('hidden');
-      document.getElementById('checkout-confirmation').classList.remove('hidden');
-      document.getElementById('conf-order-id').textContent = orderId;
-      document.getElementById('conf-summary').innerHTML = `
-        <p><strong>${t('governorateLabel').replace(' *','')}:</strong> ${order.governorate}</p>
-        <p><strong>${t('cityLabel').replace(' *','')}:</strong> ${order.city}</p>
-        <p><strong>${t('districtLabel').replace(' *','')}:</strong> ${order.district}</p>
-        <p><strong>${t('streetBuildingLabel').replace(' *','')}:</strong> ${order.streetBuilding}</p>
-        <p><strong>${t('subtotal')}:</strong> ${order.subtotal.toLocaleString()} EGP</p>
-        <p><strong>${t('shippingFeeLabel')}:</strong> ${order.shippingFee === 0 ? t('freeShippingBadge') : order.shippingFee.toLocaleString() + ' EGP'}</p>
-        <p><strong>${t('total')}:</strong> ${order.total.toLocaleString()} EGP</p>
-        <p><strong>${t('requiredDeposit')}:</strong> ${order.deposit.toLocaleString()} EGP</p>`;
+      try {
+        if (!cart.length) { showToast(t('emptyBag'), 'error'); return; }
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const govId = document.getElementById('co-governorate').value;
+        const govObj = EGYPT_GEO.find(g => g.id === govId);
+        const shippingFee = getShippingFeeForGov(govId, subtotal) || 0;
+        const grandTotal = subtotal + shippingFee;
+        const deposit = Math.min(grandTotal, Math.round(grandTotal * 0.5));
+        const orderId = 'TLP-' + Math.floor(100000 + Math.random() * 900000);
+        const cust = getCurrentCustomer();
+        const governorate = govObj ? `${govObj.en} (${govObj.ar})` : '';
+        const cityVal = document.getElementById('co-city').value;
+        const cityObj = govObj ? govObj.cities.find(c => c.id === cityVal) : null;
+        const city = cityVal === '__other__' ? document.getElementById('co-city-other').value.trim() : (cityObj ? `${cityObj.en} (${cityObj.ar})` : cityVal);
+        const distVal = document.getElementById('co-district').value;
+        const district = distVal === '__other__' ? document.getElementById('co-district-other').value.trim() : distVal;
+        const streetBuilding = document.getElementById('co-street').value.trim();
+        const order = {
+          id: orderId, date: new Date().toISOString(), customerId: cust ? cust.id : null,
+          name: document.getElementById('co-name').value.trim(),
+          phone: document.getElementById('co-phone').value.trim(),
+          governorate, city, district, streetBuilding,
+          address: `${governorate} - ${city} - ${district} - ${streetBuilding}`,
+          notes: document.getElementById('co-notes').value.trim(),
+          paymentMethod: document.querySelector('input[name="paymentMethod"]:checked').value,
+          receipt: receiptDataUrl, items: JSON.parse(JSON.stringify(cart)),
+          subtotal, shippingFee, total: grandTotal, deposit,
+          status: 'Pending Deposit Verification'
+        };
+        if (!Array.isArray(storeData.orders)) storeData.orders = [];
+        storeData.orders.unshift(order);
+        saveStore();
+        cart = [];
+        saveCart();
+        receiptDataUrl = '';
+        document.getElementById('checkout-form').classList.add('hidden');
+        document.getElementById('checkout-confirmation').classList.remove('hidden');
+        document.getElementById('conf-order-id').textContent = orderId;
+        document.getElementById('conf-summary').innerHTML = `
+          <p><strong>${t('governorateLabel').replace(' *','')}:</strong> ${order.governorate}</p>
+          <p><strong>${t('cityLabel').replace(' *','')}:</strong> ${order.city}</p>
+          <p><strong>${t('districtLabel').replace(' *','')}:</strong> ${order.district}</p>
+          <p><strong>${t('streetBuildingLabel').replace(' *','')}:</strong> ${order.streetBuilding}</p>
+          <p><strong>${t('subtotal')}:</strong> ${order.subtotal.toLocaleString()} EGP</p>
+          <p><strong>${t('shippingFeeLabel')}:</strong> ${order.shippingFee === 0 ? t('freeShippingBadge') : order.shippingFee.toLocaleString() + ' EGP'}</p>
+          <p><strong>${t('total')}:</strong> ${order.total.toLocaleString()} EGP</p>
+          <p><strong>${t('requiredDeposit')}:</strong> ${order.deposit.toLocaleString()} EGP</p>`;
+      } catch (err) {
+        console.error('Submit order error:', err);
+        showToast(currentLang === 'ar' ? 'حدث خطأ أثناء إرسال الطلب. حاول تقليل عدد الصور.' : 'Error submitting order. Try reducing photo count.', 'error');
+      }
     }
 
     function getCustomers() { try { return JSON.parse(localStorage.getItem(CUSTOMERS_KEY)) || []; } catch (e) { return []; } }
-    function saveCustomers(list) { localStorage.setItem(CUSTOMERS_KEY, JSON.stringify(list)); }
+    function saveCustomers(list) { try { localStorage.setItem(CUSTOMERS_KEY, JSON.stringify(list)); } catch (e) {} }
     function getCurrentCustomer() { const id = localStorage.getItem(SESSION_CUST_KEY); return id ? (getCustomers().find(c => c.id === id) || null) : null; }
     function updateAccountHeaderLabel() { const cust = getCurrentCustomer(); document.getElementById('header-account-label').textContent = cust ? cust.name.split(' ')[0] : t('myAccount'); }
     function autofillCheckoutFromCustomer() {
@@ -1754,7 +1784,7 @@
 
     function renderAdminOrders() {
       const el = document.getElementById('admin-orders-list');
-      if (!storeData.orders.length) { el.innerHTML = '<p class="text-sm opacity-70">No orders yet.</p>'; return; }
+      if (!storeData.orders || !storeData.orders.length) { el.innerHTML = '<p class="text-sm opacity-70">No orders yet.</p>'; return; }
       el.innerHTML = storeData.orders.map((o, oi) => `
         <div class="bg-white border border-[#F1DFE4] rounded-2xl p-5 space-y-4 text-xs">
           <div class="flex flex-wrap justify-between gap-2 border-b border-[#F1DFE4] pb-3">
@@ -1763,13 +1793,26 @@
           </div>
           <div class="space-y-2">${o.items.map(it => `<div class="bg-[#FDF2F4] rounded-xl p-3"><p class="font-bold">${it.name}${it.variant ? ` (${it.variant})` : ''}</p>${(it.addonsSummary && it.addonsSummary.length) ? `<p class="text-[#D96C8A] font-semibold">${it.addonsSummary.join(' • ')}</p>` : ''}</div>`).join('')}</div>
           ${o.receipt ? `<div><p class="font-bold mb-1">Payment Receipt (${o.paymentMethod})</p><img src="${o.receipt}" class="max-h-40 rounded-xl border border-[#EABCC9]" /></div>` : ''}
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
             <button type="button" onclick="updateOrderStatus(${oi}, 'Deposit Confirmed')" class="px-4 py-1.5 rounded-full bg-green-50 border border-green-300 text-green-900 font-bold">Confirm Deposit</button>
             <button type="button" onclick="updateOrderStatus(${oi}, 'Deposit Rejected')" class="px-4 py-1.5 rounded-full bg-red-50 border border-red-300 text-red-900 font-bold">Reject</button>
+            <button type="button" onclick="deleteAdminOrder(${oi})" class="px-4 py-1.5 rounded-full bg-[#1A1A1A] text-white font-bold hover:bg-red-700 transition">Delete Order</button>
           </div>
         </div>`).join('');
     }
     function updateOrderStatus(idx, status) { storeData.orders[idx].status = status; saveStore(); renderAdminOrders(); showToast(`Order updated: ${status}`); }
+    function deleteAdminOrder(idx) {
+      const order = storeData.orders[idx];
+      if (!order) return;
+      const msg = currentLang === 'ar'
+        ? `هل أنت متأكد من حذف الطلب ${order.id} نهائياً من السجل وFirebase؟`
+        : `Are you sure you want to permanently delete order ${order.id} from history & Firebase?`;
+      if (!confirm(msg)) return;
+      storeData.orders.splice(idx, 1);
+      saveStore();
+      renderAdminOrders();
+      showToast(currentLang === 'ar' ? `تم حذف الطلب ${order.id}` : `Order ${order.id} deleted.`);
+    }
 
     function populateAdminSettings() {
       const s = storeData.settings;
@@ -1801,7 +1844,7 @@
     function handleFontUpload(event) {
       const file = event.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => { localStorage.setItem(FONT_KEY, JSON.stringify({ dataUrl: e.target.result })); injectCustomFont(e.target.result); showToast('Xb Niloofar font applied!'); };
+      reader.onload = (e) => { try { localStorage.setItem(FONT_KEY, JSON.stringify({ dataUrl: e.target.result })); } catch (err) {} injectCustomFont(e.target.result); showToast('Xb Niloofar font applied!'); };
       reader.readAsDataURL(file);
     }
     function clearCustomFont() { localStorage.removeItem(FONT_KEY); const style = document.getElementById('custom-font-style'); if (style) style.remove(); showToast('Reset to default font.'); }
@@ -1869,6 +1912,10 @@
         if (typeof renderShopProducts === "function") renderShopProducts();
         if (typeof renderContact === "function") renderContact();
         if (typeof renderCheckoutSummary === "function") renderCheckoutSummary();
+        const ordersTab = document.getElementById("admin-tab-orders");
+        if (isAdminLoggedIn && ordersTab && !ordersTab.classList.contains("hidden") && typeof renderAdminOrders === "function") {
+          renderAdminOrders();
+        }
       });
     }
     initFirebaseSync();
