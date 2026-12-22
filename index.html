@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --blush-bg: #FDF2F4;
@@ -26,12 +26,16 @@
     .font-display {
       font-family: 'Xb Niloofar', 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
     }
+    /* Arabic: unified natural font (Cairo) & disable letter-spacing so letters stay connected */
     html[dir="rtl"] body, html[lang="ar"] body {
       font-family: 'Cairo', 'Tajawal', sans-serif;
     }
     html[dir="rtl"] .font-display, html[lang="ar"] .font-display {
-      font-family: 'Aref Ruqaa', 'Cairo', serif;
-      line-height: 1.5;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      line-height: 1.4;
+    }
+    html[dir="rtl"] *, html[lang="ar"] * {
+      letter-spacing: 0 !important;
     }
     .luxury-input {
       width: 100%;
@@ -644,6 +648,22 @@
       'Small': 'صغير'
     };
 
+    /* Auto-translation fallback for default product descriptions (covers older Firebase/localStorage records) */
+    const PRODUCT_DESC_AR_BY_ID = {
+      'p-memories-book': 'كتاب ذكريات مميز مع صورة غلاف (1) بالإضافة إلى 19 صورة داخلية.',
+      'p-magazine': 'مجلة هدايا مصممة خصيصاً، متوفرة بمقاسي ميني وبيج.',
+      'p-medal-album': 'ألبوم ميداليات مخصص للصور يتسع حتى 16 صورة من أجمل ذكرياتكم. متوفر بمقاسي صغير وبيج.',
+      'p-blush-tulip-box': 'تنسيق توليب وردي أنيق في بوكس فاخر مع شريط ستان.'
+    };
+    const PRODUCT_DESC_AR_BY_TEXT = {
+      'our signature keepsake book with a dedicated cover page photo (1 photo) plus 19 inside photos.': 'كتاب ذكريات مميز مع صورة غلاف (1) بالإضافة إلى 19 صورة داخلية.',
+      'custom-designed magazine keepsake. available in mini and big sizes.': 'مجلة هدايا مصممة خصيصاً، متوفرة بمقاسي ميني وبيج.',
+      'a delicate custom medal photo album holding up to 16 cherished memories.': 'ألبوم ميداليات مخصص للصور يتسع حتى 16 صورة من أجمل ذكرياتكم.',
+      'a delicate custom medal photo album holding up to 16 cherished memories. available in small and big sizes': 'ألبوم ميداليات مخصص للصور يتسع حتى 16 صورة من أجمل ذكرياتكم. متوفر بمقاسي صغير وبيج.',
+      'a delicate custom medal photo album holding up to 16 cherished memories. available in small and big sizes.': 'ألبوم ميداليات مخصص للصور يتسع حتى 16 صورة من أجمل ذكرياتكم. متوفر بمقاسي صغير وبيج.',
+      'hand-arranged blush tulips presented in a minimalist keepsake box with satin ribbon.': 'تنسيق توليب وردي أنيق في بوكس فاخر مع شريط ستان.'
+    };
+
     const I18N = {
       en: {
         navHome: 'Home', navShop: 'Shop', navShopAll: 'Shop All Gifts', navPersonalized: 'Personalized',
@@ -754,7 +774,15 @@
     function localizeCategory(cat) { return currentLang === 'ar' ? (CATEGORY_AR[cat] || cat) : cat; }
     function localizeVariant(v) { return currentLang === 'ar' ? (VARIANT_AR[v] || v) : v; }
     function localizeProductName(p) { return currentLang === 'ar' && p.nameAr ? p.nameAr : p.name; }
-    function localizeProductDesc(p) { return currentLang === 'ar' && p.descriptionAr ? p.descriptionAr : (p.description || ''); }
+    function localizeProductDesc(p) {
+      if (currentLang === 'ar') {
+        if (p.descriptionAr && p.descriptionAr.trim()) return p.descriptionAr;
+        const key = (p.description || '').trim().toLowerCase();
+        if (PRODUCT_DESC_AR_BY_TEXT[key]) return PRODUCT_DESC_AR_BY_TEXT[key];
+        if (PRODUCT_DESC_AR_BY_ID[p.id]) return PRODUCT_DESC_AR_BY_ID[p.id];
+      }
+      return p.description || '';
+    }
 
     const CATEGORY_IMAGES = {
       'Personalized Gifts': 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80',
@@ -862,7 +890,7 @@
           category: 'Personalized Gifts', price: 200, discount: 0,
           variants: [{ label: 'Small', price: 200 }, { label: 'Big', price: 250 }],
           description: 'A delicate custom medal photo album holding up to 16 cherished memories.',
-          descriptionAr: 'ألبوم صور مخصص يتسع حتى 16 صورة من أجمل ذكرياتكم.',
+          descriptionAr: 'ألبوم ميداليات مخصص للصور يتسع حتى 16 صورة من أجمل ذكرياتكم.',
           image: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=80',
           bestSeller: true, allowUpload: true, unlimitedPhotos: false, maxPhotos: 16, hasCoverPage: false,
           add4Enabled: false, add4MiniPrice: 30, add4BigPrice: 40,
